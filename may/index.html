@@ -165,8 +165,39 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .after a,.after button{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid #f4efe2;background:transparent;color:#f4efe2}
 .done-box{border-radius:12px;border:2px solid var(--ink);color:#ff8f97;text-align:center;padding:14px;font-weight:800}
 </style>
+<style>
+.chatWrap{margin:0 auto 18px;max-width:340px}
+.chatLb{text-align:center;font-size:12.5px;color:#c9cbd1;margin:0 0 10px}
+.cphone{background:#0b0c0e;border:3px solid #34363d;border-radius:40px;padding:12px 10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cphone .island{width:84px;height:24px;background:#000;border-radius:14px;margin:0 auto 10px}
+.chat{background:#b2c7d9;border-radius:26px;overflow:hidden;color:#111}
+.chead{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#a9bfd1;font-size:15px;font-weight:800}
+.chead span{font-size:13px;color:#4c5966;font-weight:600}
+.msgs{padding:10px 10px 14px;display:grid;gap:6px}
+.row{display:flex;gap:6px;align-items:flex-end}
+.row.me{justify-content:flex-end}
+.av{width:32px;height:32px;border-radius:12px;background:#7f93a6;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none;align-self:flex-start}
+.row.cont .av{visibility:hidden}
+.col{display:flex;flex-direction:column;gap:2px;max-width:76%}
+.nm{font-size:11.5px;color:#3d4954}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:7px 10px;font-size:13.5px;line-height:1.45;font-weight:600}
+.row.me .bub{background:#ffe14a;border-radius:14px 4px 14px 14px}
+.t{font-size:10.5px;color:#4c5966;white-space:nowrap;margin-bottom:2px}
+.chat.anim .row{opacity:0;transform:translateY(8px);animation:up .35s ease-out forwards}
+@keyframes up{to{opacity:1;transform:none}}
+</style>
 <section class="solved hide" id="solvedSec">
   <div class="wrap">
+    <div class="chatWrap">
+      <p class="chatLb">잠금 해제 · A의 휴대폰이 열렸다</p>
+      <div class="cphone">
+        <div class="island" aria-hidden="true"></div>
+        <div class="chat" id="chat">
+          <div class="chead">← 민우 <span>(절친)</span></div>
+          <div class="msgs" id="msgs"></div>
+        </div>
+      </div>
+    </div>
     <div class="win">
       <span class="closed">사건 종결</span>
       <small>잠금 해제 · 비밀번호의 정체</small>
@@ -268,12 +299,34 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     $('codeHint').textContent=S?.solved?'잠금 해제 완료!':all?'모은 숫자를 순서대로 조합해 비밀번호 4자리를 입력하세요.':'스탬프를 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.';
     if(S?.solved){$('answer').value=ANSWER;$('answerNum').textContent=ANSWER;$('callLink').href='tel:'+ANSWER}
     $('solvedSec').classList.toggle('hide',!S?.solved);
+    if(S?.solved)buildChat(false);
     if(SURVEY_URL&&/^https:\/\//.test(SURVEY_URL)){$('survey').href=SURVEY_URL;$('survey').classList.remove('hide')}
     $('rewardBtn').classList.toggle('hide',!!S?.reward);
     $('rewardDone').classList.toggle('hide',!S?.reward);
     if(S?.reward)$('rewardDone').textContent=`상품 수령 완료 · ${tm(S.reward)}`;
   }
 
+  const CHAT=[
+    ['f','야 너 괜찮아??'],['f','일어났어??'],['f','어제 일 기억나?','오전 10:14'],
+    ['m','방금 일어났는데...\n어제 바꾼 폰 비밀번호 까먹어서 한참 헤맸어ㅠㅠ','오전 10:14'],
+    ['m','나 어제 어떻게 된 거야??'],['m','뒤풀이 간 것까진 기억나는데, 그 뒤로 기억이 아예 끊겼어..','오전 10:15'],
+    ['f','너 화장실 갔을 때 복학생 OO선배가 너 잔에 뭐 타는 거 목격했대.. 과 동기들이 지금 난리 났어!!!'],['f','너 지금 몸은 괜찮은 거야??','오전 10:15'],
+    ['m','어떡해... 몸은 괜찮은데 너무 무서워'],['m','신고해야 하나..? 아는 선배라 보복도 무섭고.. 혹시 나 약물 검사에서 양성 나오면 처벌받는 거 아냐?ㅠㅠㅠ','오전 10:15'],
+    ['f','무슨 소리야! 당연히 신고해야지!!'],['f','나도 알아봤는데 {N}(마약류 전화상담센터)는 24시간 익명·비밀보장으로 상담해 준대'],['f','처벌이 걱정되는 것도 상담사한테 그대로 물어보면 돼'],['f','망설이지 말고 지금 당장 {N}에 전화해서 도움받아!!','오전 10:16']
+  ];
+  let chatBuilt=false;
+  function buildChat(anim){
+    if(chatBuilt)return;chatBuilt=true;
+    $('chat').classList.toggle('anim',!!anim);
+    $('msgs').innerHTML=CHAT.map((c,i)=>{
+      const me=c[0]==='m', cont=i>0&&CHAT[i-1][0]===c[0];
+      const txt=esc(c[1].split('{N}').join(ANSWER)).replace(/\n/g,'<br>');
+      const t=c[2]?`<span class="t">${c[2]}</span>`:'';
+      const d=anim?` style="animation-delay:${(i*0.45).toFixed(2)}s"`:'';
+      return me?`<div class="row me"${d}>${t}<div class="col"><div class="bub">${txt}</div></div></div>`
+        :`<div class="row${cont?' cont':''}"${d}><div class="av" aria-hidden="true">민</div><div class="col">${cont?'':'<span class="nm">민우</span>'}<div class="bub">${txt}</div></div>${t}</div>`;
+    }).join('');
+  }
   let pending=null;
   function ask(kind,title,desc){
     pending=kind;$('pinTitle').textContent=title;$('pinDesc').textContent=desc;
@@ -316,7 +369,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   $('check').addEventListener('click',()=>{
     const v=$('answer').value.trim();
     if(!/^\d{4}$/.test(v)){$('msg').textContent='숫자 4자리를 입력해 주세요.';return}
-    if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';render();$('solvedSec').scrollIntoView({behavior:'smooth'})}
+    if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';buildChat(!matchMedia('(prefers-reduced-motion: reduce)').matches);render();$('solvedSec').scrollIntoView({behavior:'smooth'})}
     else{$('msg').textContent='잠금이 풀리지 않아요. 숫자를 모은 순서대로 다시 조합해 보세요.';const a=$('answer');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
   });
   $('answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('check').click()});
