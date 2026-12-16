@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
+<title>마약 상담·신고 연락처</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111216);--ink:light-dark(#121316,#f4f4f2);--sub:light-dark(#5a5d64,#a9acb3);--y:#ffd936;--k:#121316;--b:light-dark(#2448ff,#8a9dff);--card:light-dark(#f3f4f6,#1c1e24);--line:light-dark(#e6e7eb,#2a2d35);--red:light-dark(#e2263b,#ff6676)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 16px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-text-size-adjust:100%}
+b,strong,h1,h2{font-weight:800}
+.band{padding:28px max(20px,env(safe-area-inset-right,0px)) 28px max(20px,env(safe-area-inset-left,0px))}
+.wrap{max-width:440px;margin:0 auto}
+h2{font-size:22px;line-height:1.25;letter-spacing:-0.035em;margin:0 0 4px}
+.lead{color:var(--sub);margin:0 0 14px;font-size:14px;line-height:1.5}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:#17181c;color:#fff;padding-top:max(28px,calc(env(safe-area-inset-top,0px) + 16px))}
+.tag{display:inline-block;font-weight:800;font-size:13px;background:var(--y);color:var(--k);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:44px;line-height:1.06;letter-spacing:-0.055em;margin:0 0 12px}
+.hero h1 span{display:inline-block;background:var(--y);color:var(--k);padding:0 .14em;border-radius:.14em;transform:rotate(-3deg);margin-right:.08em}
+.hero p{margin:0 0 22px;font-size:15px;line-height:1.5}
+.call{display:block;background:var(--y);color:var(--k);text-decoration:none;border-radius:28px;padding:20px 22px 22px;}
+.call .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:800}
+.chip{background:var(--k);color:var(--y);font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.call b{display:block;font-size:84px;line-height:1;letter-spacing:-0.045em;color:var(--k);margin:14px 0 6px}
+.call small{display:block;font-size:13px;color:#4a4b50;line-height:1.45}
+.call .go{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:16px;background:var(--k);color:var(--y);border-radius:16px;font-weight:800;font-size:17px}
+.kakao{margin-top:12px;background:#26272d;border:0;border-radius:24px;padding:16px;color:#fff}
+.kakao strong{display:block;font-size:16px}
+.kakao p{margin:2px 0 12px;font-size:14px;line-height:1.45}
+.kakao button{width:100%;font:800 16px "Pretendard",system-ui,sans-serif;min-height:48px;border-radius:14px;border:0;background:#fff;color:var(--k);cursor:pointer}
+.kakao button:focus-visible,.call:focus-visible,.row:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.note{font-size:12.5px;margin:14px 0 0;opacity:.85;line-height:1.45}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <span class="tag">캠퍼스 도파민 충전소</span>
+    <h1>혼자 끙끙 말고<br><span>털어놔요</span></h1>
+    <p>익명·비밀보장 상담부터 신고까지, 필요한 번호를 한 곳에 모았어요.</p>
+    <a class="call" href="tel:1342">
+      <span class="top">마약 고민 익명 상담<span class="chip">24시간</span></span>
+      <b>1342</b>
+      <small>1342 용기한걸음센터 · 본인은 물론 가족·친구 일로도 상담할 수 있어요</small>
+      <span class="go">지금 전화하기</span>
+    </a>
+    <div class="kakao">
+      <strong>전화가 부담되면 카톡으로</strong>
+      <p>카카오톡에서 ‘1342 용기한걸음 마약류 상담센터’ 채널을 검색하세요. 24시간 채팅 상담이에요.</p>
+      <button type="button" id="copyKakao">채널 이름 복사하기</button>
+    </div>
+    <p class="note">버튼을 누르면 바로 전화가 걸려요. 연결이 안 되면 번호를 직접 눌러 주세요.</p>
+  </div>
+</header>
+
+<style>
+.sec{border-bottom:1px solid var(--line)}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;text-decoration:none;background:var(--card);border-radius:20px;padding:14px 18px;min-height:68px}
+.row strong{display:block;font-size:17px;letter-spacing:-0.02em}
+.row small{display:block;color:var(--sub);font-size:13px;line-height:1.4}
+.num{font-weight:800;font-size:24px;line-height:1;color:var(--b);white-space:nowrap;text-align:right;letter-spacing:-0.02em}
+.num em{display:block;font-weight:600;font-size:12px;font-style:normal;color:var(--sub);margin-top:5px;letter-spacing:0}
+.num.long{font-size:19px}
+.emer .row{background:light-dark(#fff0f2,#2a1418)}
+.emer .num{color:var(--red)}
+</style>
+<section class="band sec emer" id="emergency">
+  <div class="wrap">
+    <h2>지금 몸 상태가 이상하다면</h2>
+    <p class="lead">의식이 흐려지거나 숨쉬기가 이상하면 망설이지 말고 바로 전화하세요.</p>
+    <div class="list" id="emerList"></div>
+  </div>
+</section>
+
+<section class="band sec" id="report">
+  <div class="wrap">
+    <h2>마약 범죄를 봤거나 의심될 때</h2>
+    <p class="lead">권유 메시지는 지우지 말고 캡처하고, 상대 아이디·시간·장소도 기록해 두세요.</p>
+    <div class="list" id="reportList"></div>
+  </div>
+</section>
+
+<section class="band sec" id="treat">
+  <div class="wrap">
+    <h2>부산에서 치료를 받고 싶다면</h2>
+    <p class="lead">마약류 중독 치료보호기관이에요. 치료보호 대상자로 인정되면 최대 1년간 치료비를 지원받을 수 있어요.</p>
+    <div class="list" id="treatList"></div>
+  </div>
+</section>
+
+<style>
+footer{font-size:12.5px;color:var(--sub);padding-bottom:max(28px,calc(env(safe-area-inset-bottom,0px) + 16px))}
+footer p{margin:0 0 10px;line-height:1.5}
+footer ul{margin:0;padding-left:16px}
+footer li{margin-bottom:4px}
+footer a{color:var(--b)}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p>연락처는 2026년 12월에 공공기관 자료로 확인했어요. 번호가 바뀌었을 수 있으니 연결이 안 되면 1342로 문의해 주세요.</p>
+    <ul>
+      <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1964/2-2-1-4/parsed/content.view.html">찾기쉬운 생활법령정보 — 마약류 범죄 신고기관</a></li>
+      <li><a href="https://m.korea.kr/multi/visualNewsView.do?newsId=148967250">대한민국 정책브리핑 — 마약 문제로 도움이 필요할 땐 1342</a></li>
+      <li><a href="https://www.daegu.go.kr/health/index.do?menu_id=00933172">전국 권역 마약류 치료보호기관 목록(2026.6) — 대구광역시 누리집 게시</a></li>
+      <li><a href="https://www.easylaw.go.kr/CSA/template/hwp/csm/1964/3-1-1-4/parsed/content.view.html">찾기쉬운 생활법령정보 — 마약류 중독자 치료보호(기간·비용)</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+  const emer=[{t:'응급 상황',d:'의식 저하·호흡 이상·쓰러짐',n:'119',e:'구급'}];
+  const report=[
+    {t:'공소청',d:'마약 범죄 신고',n:'1301',e:'국번 없이'},
+    {t:'경찰청',d:'마약 범죄 신고',n:'112',e:'국번 없이'},
+    {t:'관세청',d:'밀수·해외 반입 신고',n:'125',e:'국번 없이'}
+  ];
+  const treat=[
+    {t:'부산의료원',d:'부산 연제구',n:'051-507-3000',e:'대표번호'},
+    {t:'부산시립정신병원',d:'부산 사상구',n:'051-312-2288',e:'대표번호'}
+  ];
+  const row=r=>`<a class="row" href="tel:${r.n.replace(/-/g,'')}"><span><strong>${r.t}</strong><small>${r.d}</small></span><span class="num${r.n.length>5?' long':''}">${r.n}<em>${r.e}</em></span></a>`;
+  document.getElementById('emerList').innerHTML=emer.map(row).join('');
+  document.getElementById('reportList').innerHTML=report.map(row).join('');
+  document.getElementById('treatList').innerHTML=treat.map(row).join('');
+  const btn=document.getElementById('copyKakao');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('1342 용기한걸음 마약류 상담센터');btn.textContent='복사 완료! 카톡에서 붙여넣기';}
+    catch(e){btn.textContent='채널 이름을 길게 눌러 복사해 주세요';}
+    setTimeout(()=>{btn.textContent='채널 이름 복사하기'},2400);
+  });
+}
+</script>
+</body>
+</html>
