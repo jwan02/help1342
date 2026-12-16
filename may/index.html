@@ -16,6 +16,8 @@ b,strong,h1,h2,h3{font-weight:800}
 button{font:800 16px "Pretendard",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .hide{display:none!important}
+.preLink{display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:10px;border-radius:12px;background:var(--y);color:#141518;font-weight:800;text-decoration:none}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -57,6 +59,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div><small id="caseNo">수사관 신분증</small><strong id="agent">수사관</strong></div>
       <span class="prog" id="prog">스탬프 0/4</span>
     </div>
+    <a class="preLink hide" id="preLink" href="../survey/prepost.html?p=may&t=pre">사전 설문 하러 가기 →</a>
   </div>
 </header>
 
@@ -217,6 +220,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </div>
     <div class="after">
       <a id="survey" class="hide" href="#">사후 설문 참여하기</a>
+      <a id="satLink" href="#">만족도 조사 참여하기</a>
       <button type="button" id="rewardBtn">상품 수령 확인 (운영진)</button>
       <div class="done-box hide" id="rewardDone"></div>
     </div>
@@ -262,7 +266,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <script>
 {
   const KEY='csd-may-2027', SALT='csd-may-2027:';
-  const SURVEY_URL='';
+  const SURVEY_URL='../survey/prepost.html?p=may&t=post', SAT_URL='../survey/satisfaction.html?p=may';
   const H={
     intro:'760dcedda3ffa940b3be0df25d8bc5328dad30ede1274c025be5f46862a7d114',
     b1:'0e3e5d7baae673a3c2aa622202bcf3174eaf24d402227349e13a3cd8f17fffcd',
@@ -308,7 +312,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     if(S?.solved){$('answer').value=ANSWER;$('answerNum').textContent=ANSWER;$('callLink').href='tel:'+ANSWER}
     $('solvedSec').classList.toggle('hide',!S?.solved);
     if(S?.solved)armChat();
-    if(SURVEY_URL&&/^https:\/\//.test(SURVEY_URL)){$('survey').href=SURVEY_URL;$('survey').classList.remove('hide')}
+    $('survey').href=SURVEY_URL;$('survey').classList.remove('hide');$('satLink').href=SAT_URL;
+    $('preLink').classList.toggle('hide',!joined||!!st.intro);
     $('rewardBtn').classList.toggle('hide',!!S?.reward);
     $('rewardDone').classList.toggle('hide',!S?.reward);
     if(S?.reward)$('rewardDone').textContent=`상품 수령 완료 · ${tm(S.reward)}`;

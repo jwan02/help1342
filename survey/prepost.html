@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
+<title>프로그램 사전 · 후 설문</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="tag">캠퍼스 도파민 충전소</span>
+    <h1 id="title">프로그램 사전 · 후 설문</h1>
+    <p class="prog" id="progName"></p>
+    <div class="chips"><span>조사 시점 <b id="phaseChip">-</b></span><span>인증 코드 <b id="codeChip">-</b></span></div>
+  </div>
+</header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<main class="wrap" id="form">
+  <p class="intro">안녕하세요? 본 설문은 부산 지역 대학생을 대상으로 한 마약 예방 프로그램의 효과를 확인하기 위한 것입니다. 응답은 무기명으로 처리되며, 프로그램 평가 목적 외에는 사용하지 않습니다. 정답이 없는 문항은 평소 생각대로 솔직하게 답해 주세요.<br>소요 시간은 약 5분입니다. 참여해 주셔서 감사합니다.</p>
+  <div id="qs"></div>
+  <div class="submit"><button type="button" id="submit">제출하기</button><p id="subErr" role="status"></p></div>
+</main>
+
+<main class="wrap hide" id="done">
+  <div class="done">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2 id="doneTitle">제출 완료</h2>
+    <p id="doneMsg">설문에 참여해 주셔서 감사합니다.</p>
+    <span class="code" id="doneCode"></span>
+    <div class="warn hide" id="queued">응답이 이 휴대폰에 임시 저장됐어요. 저장 주소가 연결되면 자동으로 전송돼요.</div>
+  </div>
+  <div class="help">
+    <p>설문에 참여해 주셔서 감사합니다.</p>
+    <a href="tel:1342"><span>마약 관련 고민 · 24시간 익명 상담</span><b>1342</b></a>
+    <a href="tel:1301"><span>마약 범죄 신고</span><b>1301 · 112</b></a>
+  </div>
+</main>
+
+<footer class="wrap foot">문항 출처: 식품의약품안전처(2024). 마약류 폐해 인식 실태조사 결과보고서, 부록 1. 성인 본조사 설문지(B1, B2, B3, B4).</footer>
+
+<script src="common.js"></script>
+<script>
+{
+  const P=CSD.PROGRAMS, prog=P[CSD.qs.get('p')]?CSD.qs.get('p'):'may', phase=CSD.qs.get('t')==='post'?'post':'pre';
+  const PH=phase==='pre'?'사전 (프로그램 참여 전)':'사후 (프로그램 참여 후)';
+  const code=CSD.deviceCode(prog);
+  const $=id=>document.getElementById(id);
+  $('progName').textContent=P[prog].name;
+  $('phaseChip').textContent=phase==='pre'?'사전':'사후';
+  $('codeChip').textContent=code;
+  $('title').textContent='프로그램 '+(phase==='pre'?'사전':'사후')+' 설문';
+  document.title=$('title').textContent;
+
+  const AG=['매우 그렇지 않다','그렇지 않다','보통','그렇다','매우 그렇다'];
+  const R=['마약류 사용은 재미를 얻는 방법이다.','마약류 사용은 창의력을 향상시키는 방법이다.','마약류 사용은 스트레스에 대처하는 방법이다.','마약류 사용은 우울에 대처하는 방법이다.','마약류 사용은 사교 생활을 향상시키는 방법이다.','마약류 사용은 신체에너지가 증가되어 체중감량에 도움을 줄 수 있다.','마약류 사용은 각성효과에 도움을 줄 수 있다.','마약류 사용은 수면장애가 생길 수 있다.','마약류 사용은 소화장애가 생길 수 있다.','마약류 사용은 이가 빠지고 얼굴이 일그러지는 등 외모가 변할 수 있다.'];
+  const K=['의사가 처방한 약은 법적으로 마약류로 분류되지 않는다.','GHB(물뽕, 감마하이드록시부티레이트)는 기억상실증을 유발할 수 있다.','대마초(마리화나)는 중독성이 약해서 마음만 먹으면 끊을 수 있다.','마약을 한 번 사용했을 경우 마약에 중독되지 않는다.','마약류인지 모르고 운반하는 경우에도 법적으로 처벌받을 수 있다.','마약류 중독자가 약을 끊으려면 개인의 의지가 가장 중요하므로 의학적인 도움은 필요 없다.','프로포폴과 같은 향정신성의약품은 마약류에 속하지 않는다.','살빼는 약(펜타민, 나비약 등)을 인터넷에서 구입할 경우 처벌받지 않는다.','주의력결핍장애(ADHD) 환자가 아닌 사람이 공부 잘하는 약(메틸페니데이트 등)을 복용하면 집중력이 올라간다.','엑스터시(MDMA)와 같은 클럽 약물은 환각이나 망상을 유발하지 않는다.'];
+  const KEY=['틀리다','맞다','틀리다','틀리다','맞다','틀리다','틀리다','틀리다','틀리다','틀리다'];
+  const C=['나는 호기심으로 마약류에 노출될 가능성이 있다.','나는 불안이나 우울감으로 인해 향정신성의약품(공부 잘하는 약, 살 빼는 약, 프로포폴 등)에 노출될 가능성이 있다.','나는 파티나 클럽에서 마약류에 노출될 가능성이 있다.','마약류 사용은 환각, 환청, 정신적 문제가 생길 수 있다.','마약류 사용은 충동을 조절하지 못해 사고가 생길 수 있다.','마약류 사용은 일상적인 삶을 위태롭게 할 수 있다.',"내게 마약류 사용 문제가 생긴다고 해도, '마약하는 사람'이라고 낙인찍힐까봐 전문가에게 상담받기 두렵다.",'나는 친구가 마약류 사용을 권할 경우 거절할 수 있다.','나는 다른 사람과 갈등이나 문제가 생겨도 향정신성의약품(공부 잘하는 약, 살 빼는 약, 프로포폴 등)을 사용하지 않을 자신이 있다.','클럽이나 파티에 가더라도 마약류를 접하지 않을 자신이 있다.'];
+
+  const Q=[];
+  const add=(id,html)=>Q.push({id,html});
+  const opts=(id,list,cls)=>`<div class="opts ${cls}" data-q="${id}">${list.map(v=>`<button type="button" aria-pressed="false" data-v="${v}">${v}</button>`).join('')}</div>`;
+  const lik=id=>`<div class="lik" data-q="${id}">${[1,2,3,4,5].map(v=>`<button type="button" aria-pressed="false" data-v="${v}" aria-label="${AG[v-1]}">${v}</button>`).join('')}</div><div class="ends"><span>1 매우 그렇지 않다</span><span>5 매우 그렇다</span></div>`;
+  let h='';
+  h+=`<div class="q" id="q-gender"><p class="t">성별</p>${opts('gender',['남성','여성'],'c2')}</div>`;
+  h+=`<div class="q" id="q-grade"><p class="t">학년</p>${opts('grade',['1학년','2학년','3학년','4학년 이상'],'c4')}</div>`;
+  h+=`<section class="sec"><small>Ⅰ. 마약류 위험 인식</small><h2>1. 마약류 사용에 대한 동기 및 인식</h2><p>다음은 마약류(향정신성 약물, 대마초, 마약) 사용에 대한 생각입니다. 해당하는 번호를 눌러 주세요.</p></section>`;
+  R.forEach((t,i)=>{h+=`<div class="q" id="q-r${i+1}"><p class="t">${i+1}. ${t}</p>${lik('r'+(i+1))}</div>`});
+  h+=`<section class="sec"><small>Ⅱ. 마약류 지식</small><h2>2. 마약류 관련 지식</h2><p>다음 내용이 맞는지 틀린지 해당하는 곳을 눌러 주세요. 잘 모르면 '모르겠다'를 눌러 주세요.</p></section>`;
+  K.forEach((t,i)=>{h+=`<div class="q" id="q-k${i+1}"><p class="t">${i+1}. ${t}</p>${opts('k'+(i+1),['맞다','틀리다','모르겠다'],'c3')}</div>`});
+  h+=`<section class="sec"><small>Ⅲ. 마약류 자기조절능력</small><h2>3. 마약류 사용에 대한 개인적 태도</h2><p>다음은 마약류 사용에 대한 개인적인 생각입니다. 어느 정도 동의하는지 해당하는 번호를 눌러 주세요.</p></section>`;
+  C.forEach((t,i)=>{h+=`<div class="q" id="q-c${i+1}"><p class="t">${i+1}. ${t}</p>${lik('c'+(i+1))}</div>`});
+  $('qs').innerHTML=h;
+
+  const A={};
+  const req=['gender','grade',...R.map((_,i)=>'r'+(i+1)),...K.map((_,i)=>'k'+(i+1)),...C.map((_,i)=>'c'+(i+1))];
+  const prog_=()=>{$('bar').style.width=(req.filter(k=>A[k]!=null).length/req.length*100)+'%'};
+  $('qs').addEventListener('click',e=>{
+    const b=e.target.closest('button[data-v]');if(!b)return;
+    const g=b.parentElement, k=g.dataset.q;
+    g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
+    A[k]=b.dataset.v; const q=$('q-'+k); q&&q.classList.remove('miss'); prog_();
+  });
+
+  const doneKey='csd-done-prepost-'+prog+'-'+phase;
+  function showDone(st){
+    $('form').classList.add('hide');$('done').classList.remove('hide');
+    $('doneTitle').textContent=(phase==='pre'?'사전':'사후')+' 설문 제출 완료';
+    $('doneMsg').textContent=phase==='pre'?'이제 프로그램에 참여해 주세요.':'프로그램에 참여해 주셔서 감사합니다.';
+    $('doneCode').textContent='인증 코드 '+code;
+    $('queued').classList.toggle('hide',st!=='queued');
+    window.scrollTo(0,0);
+  }
+  if(CSD.ls.get(doneKey))showDone(CSD.ls.get(doneKey));
+
+  $('submit').addEventListener('click',async()=>{
+    const miss=req.filter(k=>A[k]==null);
+    document.querySelectorAll('.q').forEach(q=>q.classList.toggle('miss',miss.includes(q.id.slice(2))));
+    if(miss.length){$('subErr').textContent=`응답하지 않은 문항이 ${miss.length}개 있어요.`;$('q-'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+    $('subErr').textContent='';$('submit').disabled=true;$('submit').textContent='제출 중…';
+    const r=R.map((_,i)=>+A['r'+(i+1)]), c=C.map((_,i)=>+A['c'+(i+1)]), k=K.map((_,i)=>A['k'+(i+1)]);
+    const rPts=r.map((v,i)=>i<7?6-v:v), cPts=c.map((v,i)=>i===6?6-v:v);
+    const risk=(rPts.reduce((a,b)=>a+b,0)-10)*2.5, know=k.filter((v,i)=>v===KEY[i]).length*10, self=(cPts.reduce((a,b)=>a+b,0)-10)*2.5;
+    const headers=['조사 시점','참여 프로그램','인증 코드','성별','학년',...R.map((_,i)=>'위험인식'+(i+1)),...K.map((_,i)=>'지식'+(i+1)),...C.map((_,i)=>'자기조절'+(i+1)),'위험 인식 점수','지식 점수','자기조절능력 점수'];
+    const values=[phase==='pre'?'사전':'사후',P[prog].label,code,A.gender,A.grade,...r,...k,...c,risk,know,self];
+    const st=await CSD.send('사전사후설문',headers,values);
+    CSD.ls.set(doneKey,st);showDone(st);
+  });
+  prog_();
+}
+</script>
+</body>
+</html>

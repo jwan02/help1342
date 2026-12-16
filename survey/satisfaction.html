@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
+<title>참여자 만족도 조사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="tag">캠퍼스 도파민 충전소</span>
+    <h1>참여자 만족도 조사</h1>
+    <p class="prog" id="progName"></p>
+  </div>
+</header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<main class="wrap" id="form">
+  <p class="intro" id="intro"></p>
+  <div id="qs"></div>
+  <div class="submit"><button type="button" id="submit">제출하기</button><p id="subErr" role="status"></p></div>
+</main>
+
+<main class="wrap hide" id="done">
+  <div class="done">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2>제출 완료</h2>
+    <p>설문에 참여해 주셔서 감사합니다.</p>
+    <div class="warn hide" id="queued">응답이 이 휴대폰에 임시 저장됐어요. 저장 주소가 연결되면 자동으로 전송돼요.</div>
+  </div>
+  <div class="help">
+    <p>설문에 참여해 주셔서 감사합니다.</p>
+    <a href="tel:1342"><span>마약 관련 고민 · 24시간 익명 상담</span><b>1342</b></a>
+    <a href="tel:1301"><span>마약 범죄 신고</span><b>1301 · 112</b></a>
+  </div>
+</main>
+<footer class="wrap foot">본 설문은 프로그램 개선 및 발전을 위한 자료로만 활용됩니다.</footer>
+
+<script src="common.js"></script>
+<script>
+{
+  const P=CSD.PROGRAMS, prog=P[CSD.qs.get('p')]?CSD.qs.get('p'):'may', pr=P[prog], code=CSD.deviceCode(prog);
+  const BOOTHS={may:['현장감식반','증거 분석실','심리 프로파일링'],oct:['수상한 메시지 판별','거절 폭탄','증거 정리 · 신고']};
+  const TOPIC={
+    may:'앞으로 모임이나 파티에서 음료를 자리에 두고 떠나지 않고, 맛이나 색이 이상한 음료는 마시지 않을 계획이 있습니까?',
+    oct:'앞으로 마약류 권유를 받으면 거절하고, 마약 범죄가 의심되면 증거를 남겨 신고할 계획이 있습니까?',
+    mar:"앞으로 의사의 처방 없이 '공부 잘하는 약' 등 의료용 마약류를 사용하지 않을 계획이 있습니까?",
+    sep:'앞으로 출처와 성분을 알 수 없는 음식이나 음료를 함부로 섭취하지 않을 계획이 있습니까?'
+  };
+  const RUN=pr.festival?'프로그램 진행(숫자 모으기 방식, 온라인 도장판 인증, 부스 위치, 대기 시간 등)은 매끄럽고 편리했습니까?':'프로그램 진행(OX 퀴즈 진행 방식, 부스 위치, 진행 시간 등)은 매끄럽고 편리했습니까?';
+  const $=id=>document.getElementById(id);
+  $('progName').textContent=pr.name;
+  $('intro').textContent=`안녕하십니까? 오늘 '${pr.name}' 프로그램에 참여해 주셔서 진심으로 감사합니다. 본 설문은 프로그램 개선 및 발전을 위한 자료로만 활용됩니다. 잠시 시간을 내어 응답해 주시면 감사하겠습니다.`;
+  const SAT=['매우 불만족','불만족','보통','만족','매우 만족'], AGR=['전혀 그렇지 않다','그렇지 않다','보통이다','그렇다','매우 그렇다'];
+  const opts=(id,list,cls)=>`<div class="opts ${cls}" data-q="${id}">${list.map(v=>`<button type="button" aria-pressed="false" data-v="${v}">${v}</button>`).join('')}</div>`;
+  const lik=(id,L)=>`<div class="lik" data-q="${id}">${[1,2,3,4,5].map(v=>`<button type="button" aria-pressed="false" data-v="${v}" aria-label="${L[v-1]}">${v}</button>`).join('')}</div><div class="ends"><span>1 ${L[0]}</span><span>5 ${L[4]}</span></div>`;
+  const items=[]; let n=0;
+  const q=(id,text,body,req=true)=>{n++;items.push({id,req,label:n+'번'});return `<div class="q" id="q-${id}"><p class="t">${n}. ${text}</p>${body}</div>`};
+  let h='';
+  h+=q('univ','귀하의 소속 대학은 어디입니까?',opts('univ',['부산대학교','국립부경대학교','국립한국해양대학교','기타'],'c4'));
+  h+=q('gender','귀하의 성별은 무엇입니까?',opts('gender',['남성','여성'],'c2'));
+  h+=q('grade','귀하의 학년은 무엇입니까?',opts('grade',['1학년','2학년','3학년','4학년 이상'],'c4'));
+  h+=`<section class="sec"><h2>프로그램 전반 만족도</h2><p>해당되는 점수를 눌러 주십시오. (1: 매우 불만족 ~ 5: 매우 만족)</p></section>`;
+  h+=q('overall',`오늘 '${pr.name}' 프로그램에 전반적으로 만족하십니까?`,lik('overall',SAT));
+  if(pr.festival){
+    h+=`<section class="sec"><h2>부스별 만족도</h2><p>각 부스별 프로그램에 대한 만족도입니다. (1: 매우 불만족 ~ 5: 매우 만족)</p></section>`;
+    BOOTHS[prog].forEach((b,i)=>{h+=q('booth'+(i+1),`오늘 [${i+1}번 부스] '${b}' 프로그램에 전반적으로 만족하십니까?`,lik('booth'+(i+1),SAT))});
+  }
+  h+=`<section class="sec"><h2>프로그램 내용</h2><p>해당되는 점수를 눌러 주십시오. (1: 전혀 그렇지 않다 ~ 5: 매우 그렇다)</p></section>`;
+  h+=q('easy','본 프로그램의 내용은 이해하기 쉬웠습니까?',lik('easy',AGR));
+  h+=q('learn','본 프로그램을 통해 마약류의 위험성을 새롭게 알게 되었습니까?',lik('learn',AGR));
+  h+=q('refuse','본 프로그램을 통해 마약류를 권유받으면 거절하겠다고 다짐하게 되었습니까?',lik('refuse',AGR));
+  h+=q('rec','본 프로그램을 다른 학생에게 추천할 의향이 있습니까?',lik('rec',AGR));
+  h+=q('topic',TOPIC[prog],lik('topic',AGR));
+  h+=`<section class="sec"><h2>운영 및 기타 의견</h2></section>`;
+  h+=q('run',RUN,lik('run',AGR));
+  h+=q('best','오늘 프로그램에서 가장 만족스러웠던(유익했던) 점은 무엇입니까? <em>(선택)</em>','<textarea id="t-best" maxlength="500"></textarea>',false);
+  h+=q('improve','프로그램 운영과 관련하여 개선이 필요한 점이나 제안 사항이 있다면 자유롭게 적어 주십시오. <em>(선택)</em>','<textarea id="t-improve" maxlength="500"></textarea>',false);
+  $('qs').innerHTML=h;
+  const A={}, req=items.filter(i=>i.req).map(i=>i.id);
+  const bar=()=>{$('bar').style.width=(req.filter(k=>A[k]!=null).length/req.length*100)+'%'};
+  $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const g=b.parentElement,k=g.dataset.q;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));A[k]=b.dataset.v;$('q-'+k).classList.remove('miss');bar()});
+  const doneKey='csd-done-sat-'+prog;
+  const showDone=st=>{$('form').classList.add('hide');$('done').classList.remove('hide');$('queued').classList.toggle('hide',st!=='queued');window.scrollTo(0,0)};
+  if(CSD.ls.get(doneKey))showDone(CSD.ls.get(doneKey));
+  $('submit').addEventListener('click',async()=>{
+    const miss=req.filter(k=>A[k]==null);
+    document.querySelectorAll('.q').forEach(el=>el.classList.toggle('miss',miss.includes(el.id.slice(2))));
+    if(miss.length){$('subErr').textContent=`응답하지 않은 문항이 ${miss.length}개 있어요.`;$('q-'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+    $('subErr').textContent='';$('submit').disabled=true;$('submit').textContent='제출 중…';
+    const ids=['univ','gender','grade','overall','booth1','booth2','booth3','easy','learn','refuse','rec','topic','run'];
+    const names={univ:'소속 대학',gender:'성별',grade:'학년',overall:'전반 만족',booth1:'1번 부스 만족',booth2:'2번 부스 만족',booth3:'3번 부스 만족',easy:'이해 쉬움',learn:'위험성 새로 앎',refuse:'거절 다짐',rec:'추천 의향',topic:'주제 관련 실천 계획',run:'진행 편리'};
+    const headers=['참여 프로그램','인증 코드',...ids.map(i=>names[i]),'가장 만족스러웠던 점','개선 제안'];
+    const values=[pr.label,code,...ids.map(i=>A[i]==null?'':/^\d$/.test(A[i])?+A[i]:A[i]),$('t-best').value.trim(),$('t-improve').value.trim()];
+    const st=await CSD.send('만족도',headers,values);CSD.ls.set(doneKey,st);showDone(st);
+  });
+  bar();
+}
+</script>
+</body>
+</html>

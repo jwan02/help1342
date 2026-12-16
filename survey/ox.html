@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
+<title>타임어택 마약류 OX 퀴즈</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="tag">캠퍼스 도파민 충전소</span>
+    <h1 id="title">타임어택 마약류 OX 퀴즈</h1>
+    <p class="prog" id="progName"></p>
+    <div class="chips"><span>시점 <b id="phaseChip">-</b></span><span>인증 코드 <b id="codeChip">-</b></span></div>
+  </div>
+</header>
+<div class="bar" aria-hidden="true"><i id="bar"></i></div>
+
+<main class="wrap" id="form">
+  <p class="intro" id="intro"></p>
+  <div id="qs"></div>
+  <div class="submit"><button type="button" id="submit">제출하기</button><p id="subErr" role="status"></p></div>
+</main>
+
+<main class="wrap hide" id="done">
+  <div class="done">
+    <div class="ok" aria-hidden="true">✓</div>
+    <h2 id="doneTitle">제출 완료</h2>
+    <p id="doneMsg"></p>
+    <div id="scoreBox" class="hide"><div class="score" id="score"></div><p>5문항 중 맞힌 개수</p></div>
+    <span class="code" id="doneCode"></span>
+    <div class="warn hide" id="queued">응답이 이 휴대폰에 임시 저장됐어요. 저장 주소가 연결되면 자동으로 전송돼요.</div>
+    <div class="res" id="res"></div>
+  </div>
+  <div class="help">
+    <p>마약류 관련 문제로 도움이 필요하면 전문기관에 상담하세요.</p>
+    <a href="tel:1342"><span>24시간 익명 상담</span><b>1342</b></a>
+    <a href="tel:1301"><span>마약 범죄 신고</span><b>1301 · 112</b></a>
+  </div>
+</main>
+
+<footer class="wrap foot" id="src"></footer>
+
+<script src="common.js"></script>
+<script>
+{
+  const SET={
+    1:{prog:'mar',items:[
+      ['마약류는 단 한 번의 사용으로도 생명을 위협할 수 있다.','O','하','마약류는 종류에 따라 한 번의 사용으로도 호흡억제, 부정맥, 의식저하 등 심각한 건강문제를 유발할 수 있음. 반복적으로 사용하지 않더라도 생명이 위협받을 수 있음.'],
+      ['마약류 중독은 개인의 의지만으로 충분히 극복할 수 있다.','X','하','마약류 중독은 단순히 개인의 의지가 부족하여 발생하는 문제가 아님. 뇌 기능과 행동 조절에 영향을 미치는 건강문제로, 전문적인 치료와 지속적인 지원이 필요할 수 있음.'],
+      ['마약류를 반복적으로 사용하면 뇌의 보상체계에 변화가 생길 수 있다.','O','중','반복적인 마약류 사용은 뇌의 보상체계에 영향을 미치며, 약물에 대한 갈망과 사용 조절의 어려움을 유발할 수 있음.'],
+      ['ADHD 치료제 중에는 마약류로 분류되는 의약품이 있다.','O','중','ADHD 치료제인 메틸페니데이트는 의료용 마약류에 해당함. 의사의 처방에 따른 적절한 치료와 학업 등의 목적으로 이루어지는 오남용을 구분해야 함.'],
+      ['마약류 사용으로 내성이 생기면 과다복용의 위험도 감소한다.','X','상','내성이란 동일한 양의 약물에 대한 반응이 감소하는 현상임. 내성이 생겼다고 해서 모든 유해 작용에 대한 저항성이 생기는 것은 아니며, 사용량을 늘리면 과다복용 위험이 증가할 수 있음.']
+    ]},
+    2:{prog:'sep',items:[
+      ['마약류는 젤리나 초콜릿 형태로도 유통될 수 있다.','O','하','마약류는 일반적인 식품과 유사한 젤리, 사탕, 초콜릿 등의 형태로 유통될 수 있음.'],
+      ['대마가 합법인 국가에서는 대마가 건강에 해롭지 않다.','X','하','국가별 마약류의 법적 허용 여부와 건강상 안전성은 별개의 문제임. 대마 역시 기억력 및 집중력 저하, 불안 등의 건강문제를 유발할 수 있음.'],
+      ['식품의 색깔이나 냄새만으로 마약류 함유 여부를 판단할 수 있다.','X','중','일반 식품과 위장형 마약류를 외형이나 냄새만으로 정확히 구분하기 어려움. 출처와 성분이 불분명한 식품 및 음료의 섭취에 주의해야 함.'],
+      ['대마도 반복적으로 사용하면 의존성이 생길 수 있다.','O','중','대마 역시 반복적으로 사용하면 사용을 조절하기 어려워지거나 의존 문제가 발생할 수 있음.'],
+      ['마약류가 함유된 식품은 섭취 직후 아무런 증상이 없다면 안전하다.','X','상','대마 성분이 함유된 식품처럼 섭취 후 약물의 효과가 지연되어 나타나는 경우가 있음. 즉각적인 증상이 없더라도 안전하다고 판단해서는 안 되며, 노출이 의심되면 신속하게 의료기관의 도움을 받아야 함.']
+    ]}
+  };
+  const sem=CSD.qs.get('s')==='2'?2:1, phase=CSD.qs.get('t')==='post'?'post':'pre', S=SET[sem], P=CSD.PROGRAMS[S.prog];
+  const code=CSD.deviceCode(S.prog);
+  const $=id=>document.getElementById(id);
+  $('title').textContent=`${sem}학기 OX 퀴즈 · ${phase==='pre'?'사전':'사후'}`;document.title=$('title').textContent;
+  $('progName').textContent=P.name;$('phaseChip').textContent=phase==='pre'?'사전':'사후';$('codeChip').textContent=code;
+  $('intro').textContent=phase==='pre'?'교육을 받기 전에 지금 알고 있는 대로 답해 주세요. 다음 내용이 맞으면 O, 틀리면 X를 눌러 주세요.':'교육을 받은 뒤 다시 풀어 보는 퀴즈예요. 다음 내용이 맞으면 O, 틀리면 X를 눌러 주세요.';
+  $('src').textContent='출처: Drugs, Brains, and Behavior: The Science of Addiction / 의료용 마약류 오남용 예방 홍보자료 – 공부 잘하는 약은 없습니다 / Understanding Addiction to Support Recovery / Cannabis and Poisoning / About Cannabis';
+  $('qs').innerHTML=S.items.map((it,i)=>`<div class="q" id="q-${i}"><p class="t">${i+1}. ${it[0]}</p><div class="ox" data-q="${i}"><button type="button" aria-pressed="false" data-v="O">O</button><button type="button" aria-pressed="false" data-v="X">X</button></div></div>`).join('');
+  const A={};
+  const bar=()=>{$('bar').style.width=(Object.keys(A).length/5*100)+'%'};
+  $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const g=b.parentElement;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));A[g.dataset.q]=b.dataset.v;$('q-'+g.dataset.q).classList.remove('miss');bar()});
+  const doneKey=`csd-done-ox-${sem}-${phase}`;
+  function showDone(st,ans){
+    $('form').classList.add('hide');$('done').classList.remove('hide');
+    $('doneTitle').textContent=phase==='pre'?'사전 퀴즈 제출 완료':'사후 퀴즈 제출 완료';
+    $('doneMsg').textContent=phase==='pre'?'이제 현장 타임어택 OX 퀴즈에 참여해 주세요.':'참여해 주셔서 감사합니다. 풀이를 확인해 보세요.';
+    $('doneCode').textContent='인증 코드 '+code;$('queued').classList.toggle('hide',st!=='queued');
+    if(phase==='post'&&ans){
+      const n=S.items.filter((it,i)=>ans[i]===it[1]).length;
+      $('scoreBox').classList.remove('hide');$('score').textContent=n+' / 5';
+      $('res').innerHTML=S.items.map((it,i)=>`<div class="it ${ans[i]===it[1]?'right':'wrong'}"><b>${i+1}. ${it[0]}</b><i>정답 ${it[1]} · 내 답 ${ans[i]||'-'} · 난이도 ${it[2]}</i><span>${it[3]}</span></div>`).join('');
+    }
+    window.scrollTo(0,0);
+  }
+  const prev=CSD.ls.get(doneKey);
+  if(prev){try{const o=JSON.parse(prev);showDone(o.st,o.ans)}catch(e){showDone(prev)}}
+  $('submit').addEventListener('click',async()=>{
+    const miss=[0,1,2,3,4].filter(i=>!A[i]);
+    document.querySelectorAll('.q').forEach((q,i)=>q.classList.toggle('miss',miss.includes(i)));
+    if(miss.length){$('subErr').textContent=`응답하지 않은 문항이 ${miss.length}개 있어요.`;$('q-'+miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}
+    $('subErr').textContent='';$('submit').disabled=true;$('submit').textContent='제출 중…';
+    const ans=[0,1,2,3,4].map(i=>A[i]), n=S.items.filter((it,i)=>ans[i]===it[1]).length;
+    const st=await CSD.send('OX퀴즈',['학기','시점','인증 코드','1번','2번','3번','4번','5번','맞힌 개수'],[sem+'학기',phase==='pre'?'사전':'사후',code,...ans,n]);
+    CSD.ls.set(doneKey,JSON.stringify({st,ans}));showDone(st,ans);
+  });
+}
+</script>
+</body>
+</html>
