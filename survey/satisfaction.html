@@ -31,6 +31,7 @@
     <p>설문에 참여해 주셔서 감사합니다.</p>
     <div class="warn hide" id="queued">응답이 이 휴대폰에 임시 저장됐어요. 저장 주소가 연결되면 자동으로 전송돼요.</div>
   </div>
+  <a class="back hide" id="backNb" href="#">← 수사 수첩으로 돌아가기</a>
   <div class="help">
     <p>설문에 참여해 주셔서 감사합니다.</p>
     <a href="tel:1342"><span>마약 관련 고민 · 24시간 익명 상담</span><b>1342</b></a>
@@ -42,6 +43,7 @@
 <script src="common.js"></script>
 <script>
 {
+  { const pp=new URLSearchParams(location.search).get('p'); if(pp==='may'||pp==='oct'){const b=document.getElementById('backNb');b.href='../'+pp+'/';b.classList.remove('hide');} }
   const P=CSD.PROGRAMS, prog=P[CSD.qs.get('p')]?CSD.qs.get('p'):'may', pr=P[prog], code=CSD.deviceCode(prog);
   const BOOTHS={may:['현장감식반','증거 분석실','심리 프로파일링'],oct:['수상한 메시지 판별','거절 폭탄','증거 정리 · 신고']};
   const TOPIC={

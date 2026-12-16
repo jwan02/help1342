@@ -196,6 +196,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .more a b{display:block;font-family:var(--fe);font-weight:400;font-size:28px;letter-spacing:.02em;line-height:1.1}
 .after{display:grid;gap:10px;margin-top:12px}
 .after a,.after button{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--w);background:transparent;color:var(--w)}
+.after .todo{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}
+.after .todo p{margin:0 0 2px;font-size:13px;color:var(--mute)}
+.after .task{display:flex;justify-content:space-between;align-items:center;min-height:52px;border:1.5px solid var(--r);border-radius:10px;background:transparent;color:var(--w);padding:0 14px;text-decoration:none;font-weight:800}
+.after .task b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--r);color:var(--k);align-items:center;justify-content:center;font-size:13px;margin-right:8px}
+.after .task em{font-style:normal;font-size:13.5px;color:var(--r)}
+.after .task.ok{border-color:#3ee08a}
+.after .task.ok em{color:#3ee08a}
+.after button:disabled{opacity:.45;border-style:dashed}
 .done-box{border-radius:12px;border:2px solid var(--r);color:var(--r);text-align:center;padding:14px;font-weight:800}
 </style>
 <style>
@@ -253,12 +261,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </div>
     <ul class="steps">
       <li>‘싫어요!’ 팻말 포토존<small>해결 부스에서 사진을 찍어 보세요</small></li>
-      <li>사후 설문 · 만족도 조사<small>QR로 응답한 뒤 운영진에게 보여 주세요</small></li>
     </ul>
     <div class="after">
-      <a id="survey" class="hide" href="#">사후 설문 참여하기</a>
-      <a id="satLink" href="#">만족도 조사 참여하기</a>
-      <button type="button" id="rewardBtn">상품 수령 확인 (운영진)</button>
+      <div class="todo">
+        <p>상품 받기 전 마지막 미션</p>
+        <a class="task" id="survey" href="#"><span><b>1</b>사후 설문</span><em id="surveySt">참여하기 →</em></a>
+        <a class="task" id="satLink" href="#"><span><b>2</b>만족도 조사</span><em id="satSt">참여하기 →</em></a>
+      </div>
+      <button type="button" id="rewardBtn" disabled>설문 2개를 마치면 열려요</button>
       <div class="done-box hide" id="rewardDone"></div>
     </div>
   </div>
@@ -355,7 +365,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     if(S?.solved){$('answerNum').textContent=ANSWER;$('callLink').href='tel:'+ANSWER}
     $('solvedSec').classList.toggle('hide',!S?.solved);
     if(S?.solved)armChat();
-    $('survey').href=SURVEY_URL;$('survey').classList.remove('hide');$('satLink').href=SAT_URL;
+    $('survey').href=SURVEY_URL;$('satLink').href=SAT_URL;
+    const ld=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+    const pDone=!!ld('csd-done-v4-prepost-oct-post'), sDone=!!ld('csd-done-v2-sat-oct');
+    $('survey').classList.toggle('ok',pDone);$('surveySt').textContent=pDone?'완료 ✓':'참여하기 →';
+    $('satLink').classList.toggle('ok',sDone);$('satSt').textContent=sDone?'완료 ✓':'참여하기 →';
+    $('rewardBtn').disabled=!(pDone&&sDone);$('rewardBtn').textContent=pDone&&sDone?'상품 수령 확인 (운영진)':'설문 2개를 마치면 열려요';
     $('preLink').classList.toggle('hide',!joined||!!st.intro);
     $('rewardBtn').classList.toggle('hide',!!S?.reward);
     $('rewardDone').classList.toggle('hide',!S?.reward);
@@ -450,6 +465,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   });
 
   S=load();render();
+  window.addEventListener('pageshow',()=>{S=load();render()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){S=load();render()}});
 }
 </script>
 </body>
