@@ -69,8 +69,8 @@
   let h='';
   h+=`<div class="q" id="q-gender"><p class="t">성별</p>${opts('gender',['남성','여성'],'c2')}</div>`;
   h+=`<div class="q" id="q-grade"><p class="t">학년</p>${opts('grade',['1학년','2학년','3학년','4학년 이상'],'c4')}</div>`;
-  h+=`<section class="sec"><small>Ⅰ. 마약류 위험 인식</small><h2>1. 마약류 사용에 대한 동기 및 인식</h2><p>다음은 마약류(향정신성 약물, 대마초, 마약) 사용에 대한 생각입니다. 맞는지 틀린지 해당하는 곳을 눌러 주세요.</p></section>`;
-  R.forEach((t,i)=>{h+=`<div class="q" id="q-r${i+1}"><p class="t">${i+1}. ${t}</p>${opts('r'+(i+1),['맞다','틀리다'],'c2')}</div>`});
+  h+=`<section class="sec"><small>Ⅰ. 마약류 위험 인식</small><h2>1. 마약류 사용에 대한 동기 및 인식</h2><p>다음은 마약류(향정신성 약물, 대마초, 마약) 사용에 대한 생각입니다. 맞는지 틀린지 해당하는 곳을 눌러 주세요. 잘 모르면 '모르겠다'를 눌러 주세요.</p></section>`;
+  R.forEach((t,i)=>{h+=`<div class="q" id="q-r${i+1}"><p class="t">${i+1}. ${t}</p>${opts('r'+(i+1),['맞다','틀리다','모르겠다'],'c3')}</div>`});
   h+=`<section class="sec"><small>Ⅱ. 마약류 지식</small><h2>2. 마약류 관련 지식</h2><p>다음 내용이 맞는지 틀린지 해당하는 곳을 눌러 주세요. 잘 모르면 '모르겠다'를 눌러 주세요.</p></section>`;
   K.forEach((t,i)=>{h+=`<div class="q" id="q-k${i+1}"><p class="t">${i+1}. ${t}</p>${opts('k'+(i+1),['맞다','틀리다','모르겠다'],'c3')}</div>`});
   h+=`<section class="sec"><small>Ⅲ. 마약류 자기조절능력</small><h2>3. 마약류 사용에 대한 개인적 태도</h2><p>다음은 마약류 사용에 대한 개인적인 생각입니다. 어느 정도 동의하는지 해당하는 번호를 눌러 주세요.</p></section>`;
@@ -87,7 +87,7 @@
     A[k]=b.dataset.v; const q=$('q-'+k); q&&q.classList.remove('miss'); prog_();
   });
 
-  const doneKey='csd-done-v3-prepost-'+prog+'-'+phase;
+  const doneKey='csd-done-v4-prepost-'+prog+'-'+phase;
   function showDone(st){
     $('form').classList.add('hide');$('done').classList.remove('hide');
     $('doneTitle').textContent=(phase==='pre'?'사전':'사후')+' 설문 제출 완료';
