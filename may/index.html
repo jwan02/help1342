@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#17181c">
+<meta name="theme-color" content="#141518">
 <title>캠퍼스 수사대 수사 수첩</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{color-scheme:light;--y:#ffd936;--k:#121316;--bg:#17181c;--paper:#ffffff;--sub:#5a5d64;--line:#e6e7eb;--ink:#d8232f;--card:#f3f4f6}
+:root{color-scheme:light;--y:#ffd936;--k:#141518;--folder:#e3cc98;--folder2:#d6ba7c;--fink:#4a3a1c;--paper:#fffdf7;--sub:#6b6457;--ink:#cf1f2c;--cork:#8a6440}
 *{box-sizing:border-box;min-width:0}
-html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--k);font:600 16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-text-size-adjust:100%}
+html{background:var(--k)}
+body{margin:0;background:var(--k);color:var(--k);font:600 16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-text-size-adjust:100%}
 b,strong,h1,h2,h3{font-weight:800}
-.wrap{max-width:440px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:402px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
 button{font:800 16px "Pretendard",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .hide{display:none!important}
@@ -22,22 +22,28 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <body>
 
 <style>
-.top{color:#fff;padding:max(24px,calc(env(safe-area-inset-top,0px) + 12px)) 0 18px}
-.tag{display:inline-block;font-weight:800;font-size:13px;background:var(--y);color:var(--k);padding:5px 12px;border-radius:999px;margin-bottom:12px}
-.top h1{font-size:40px;line-height:1.06;letter-spacing:-0.055em;margin:0 0 10px}
-.top h1 span{display:inline-block;background:var(--y);color:var(--k);padding:0 .14em;border-radius:.14em;transform:rotate(-3deg)}
-.id{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#26272d;border-radius:18px;padding:12px 14px;margin-top:14px}
-.id small{display:block;color:#b9bbc2;font-size:12px}
-.id strong{font-size:18px;letter-spacing:-0.02em}
-.prog{font-size:13px;color:var(--k);background:var(--y);border-radius:999px;padding:4px 10px;white-space:nowrap;font-weight:800}
-.join{background:#26272d;border-radius:18px;padding:14px;margin-top:14px}
+.top{position:relative;color:#fff;padding:max(30px,calc(env(safe-area-inset-top,0px) + 18px)) 0 22px;overflow:hidden;background:radial-gradient(120% 80% at 80% 0%,#2a2c33 0,var(--k) 60%)}
+.tape{position:absolute;left:-12%;width:124%;height:30px;background:repeating-linear-gradient(-45deg,var(--y) 0 22px,var(--k) 22px 34px);display:flex;align-items:center;justify-content:center;transform:rotate(-6deg);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.tape span{background:var(--y);color:var(--k);font-size:12px;font-weight:800;padding:2px 10px;letter-spacing:.08em;white-space:nowrap}
+.tape.t1{top:8px}
+.top .wrap{position:relative;padding-top:30px}
+.tag{display:inline-block;font-weight:800;font-size:12.5px;border:1.5px solid var(--y);color:var(--y);padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.top h1{font-size:40px;line-height:1.08;letter-spacing:-0.055em;margin:0}
+.top h1 span{display:inline-block;background:var(--y);color:var(--k);padding:0 .12em;border-radius:4px;transform:rotate(-2deg)}
+.badge{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:#f4efe2;color:var(--k);border-radius:14px;padding:12px 14px;margin-top:18px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.badge .ph{width:52px;height:52px;border-radius:10px;background:#d9d2c0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.badge small{display:block;font-size:11.5px;color:var(--sub)}
+.badge strong{display:block;font-size:18px;letter-spacing:-0.02em;line-height:1.25}
+.prog{font-size:12.5px;color:#fff;background:var(--k);border-radius:8px;padding:5px 9px;white-space:nowrap;font-weight:800}
+.join{background:#f4efe2;color:var(--k);border-radius:14px;padding:14px;margin-top:18px;box-shadow:0 6px 0 rgba(0,0,0,.35)}
 .join label{display:block;font-size:14px;margin-bottom:8px}
 .join .row{display:flex;gap:8px}
-.join input{flex:1;font:600 16px "Pretendard",sans-serif;min-height:48px;border-radius:12px;border:0;padding:0 12px}
-.join button{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--y);color:var(--k)}
-.join p{margin:8px 0 0;font-size:12.5px;color:#b9bbc2}
+.join input{flex:1;font:600 16px "Pretendard",sans-serif;min-height:48px;border-radius:10px;border:1.5px solid #c9c0aa;background:#fff;padding:0 12px}
+.join button{min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--k);color:var(--y)}
+.join p{margin:8px 0 0;font-size:12.5px;color:var(--sub)}
 </style>
 <header class="top">
+  <div class="tape t1"><span>수사 중 · 관계자 외 출입 금지</span></div>
   <div class="wrap">
     <span class="tag">캠퍼스 수사대 1탄 · 수사 수첩</span>
     <h1>사라진 기억의<br><span>암호</span></h1>
@@ -46,95 +52,129 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <div class="row"><input id="nick" maxlength="12" placeholder="예: 셜록 김" autocomplete="off"><button type="button" id="start">수사 시작</button></div>
       <p>실명이나 연락처는 적지 마세요. 이 수첩은 이 휴대폰에만 저장돼요.</p>
     </div>
-    <div class="id hide" id="idCard">
-      <div><small id="caseNo">사건번호</small><strong id="agent">수사관</strong></div>
+    <div class="badge hide" id="idCard">
+      <div class="ph" aria-hidden="true"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="22" r="10" fill="#8f8775"/><path d="M8 52c2-12 9-18 18-18s16 6 18 18z" fill="#8f8775"/><path d="M10 18h32l-3-3H13z" fill="#141518"/><rect x="15" y="9" width="22" height="8" rx="3" fill="#141518"/></svg></div>
+      <div><small id="caseNo">수사관 신분증</small><strong id="agent">수사관</strong></div>
       <span class="prog" id="prog">스탬프 0/4</span>
     </div>
   </div>
 </header>
 
 <style>
-.paper{background:var(--paper);border-radius:28px 28px 0 0;padding:24px 0 8px}
-.case{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:18px}
-.case h2{font-size:17px;margin:0 0 4px}
-.case p{margin:0;font-size:14px;line-height:1.55;color:#33353b}
-.sh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
-.sh h2{font-size:21px;letter-spacing:-0.035em;margin:0}
-.sh small{color:var(--sub);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.st{border:2px dashed var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:228px;position:relative}
-.st.on{border-style:solid;border-color:var(--k)}
-.st.done{border-style:solid;border-color:#f3c4c8;background:#fff8f8}
-.st .step{font-size:12px;color:var(--sub)}
-.st h3{font-size:17px;line-height:1.2;margin:0;letter-spacing:-0.03em}
-.st p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.4;flex:1}
-.slot{height:86px;display:flex;align-items:center;justify-content:center}
-.stamp{width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font-weight:800;line-height:1;animation:pop .35s ease-out}
-.stamp b{font-size:34px;letter-spacing:-0.03em}
-.stamp i{font-style:normal;font-size:10px;margin-top:3px}
-@keyframes pop{from{transform:rotate(-12deg) scale(1.6);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
-.get{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--k);color:var(--y);font-size:14px}
-.lock{font-size:12.5px;color:#9a9ca3;text-align:center;width:100%}
+.folder{position:relative;background:var(--folder);padding:30px 0 22px;margin-top:22px}
+.folder::before{content:"사건 파일";position:absolute;top:-22px;left:max(16px,calc(50% - 185px));height:22px;padding:0 16px;background:var(--folder);border-radius:10px 10px 0 0;font-size:12.5px;font-weight:800;color:var(--fink);display:flex;align-items:center}
+.sheet-case{position:relative;background:var(--paper);border-radius:4px;padding:16px 16px 18px;box-shadow:0 2px 0 var(--folder2),0 8px 18px rgba(74,58,28,.18);transform:rotate(-.6deg)}
+.sheet-case h2{font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sheet-case h2 em{font-style:normal;font-size:11.5px;color:var(--sub);font-weight:600}
+.sheet-case p{margin:0;font-size:14px;line-height:1.6;color:#2f2c26}
+.secret{position:absolute;right:12px;top:10px;border:2.5px solid var(--ink);color:var(--ink);font-size:12px;font-weight:800;padding:2px 8px;border-radius:4px;transform:rotate(8deg);opacity:.85}
+.clip{position:absolute;left:22px;top:-12px;width:16px;height:34px;border:3px solid #9aa0a8;border-radius:8px}
 </style>
-<main class="paper">
+<section class="folder">
   <div class="wrap">
-    <section class="case">
-      <h2>사건 개요</h2>
+    <article class="sheet-case">
+      <span class="clip" aria-hidden="true"></span>
+      <span class="secret">수사 기밀</span>
+      <h2>사건 개요 <em id="caseTag">사건번호 미발급</em></h2>
       <p>축제 전야제 뒤풀이에서 평소 주량의 절반만 마셨는데, 갑자기 시야가 흐려지고 2시간의 기억이 끊긴 신입생 A. 다음 날 아침, 전날 바꾼 휴대폰 비밀번호가 떠오르지 않는다. 부스 세 곳을 돌며 숫자 단서를 모아 비밀번호 4자리를 찾아라.</p>
-    </section>
-    <div class="sh"><h2>스탬프</h2><small>부스 1 → 2 → 3 순서대로</small></div>
-    <div class="grid" id="grid"></div>
+    </article>
   </div>
-</main>
+</section>
 
 <style>
-.code{background:var(--paper);padding:20px 0 8px}
-.lockbox{background:var(--k);color:#fff;border-radius:24px;padding:18px}
-.lockbox h2{font-size:19px;margin:0 0 4px}
-.lockbox p{margin:0 0 14px;font-size:13.5px;color:#c9cbd1}
-.digits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
-.digits span{height:56px;border-radius:14px;background:#26272d;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--y)}
-.digits span.empty{color:#4a4b52}
+.board{background-color:var(--cork);background-image:radial-gradient(rgba(0,0,0,.12) 1px,transparent 1.5px),radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.5px);background-size:9px 9px,13px 13px;background-position:0 0,4px 6px;padding:22px 0 26px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 14px;color:#fff}
+.sh h2{font-size:22px;letter-spacing:-0.035em;margin:0}
+.sh small{color:#f1e3c8;font-size:12.5px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.st{position:relative;background:var(--paper);border-radius:3px;padding:16px 12px 12px;display:flex;flex-direction:column;gap:5px;min-height:236px;box-shadow:0 6px 12px rgba(0,0,0,.28)}
+.st:nth-child(1){transform:rotate(-1.4deg)}.st:nth-child(2){transform:rotate(1.2deg)}.st:nth-child(3){transform:rotate(.8deg)}.st:nth-child(4){transform:rotate(-1deg)}
+.st::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a7a,#c4141f 70%);box-shadow:0 2px 2px rgba(0,0,0,.35)}
+.st.done::before{background:radial-gradient(circle at 35% 35%,#fff28a,#d9a800 70%)}
+.st .step{font-size:11.5px;color:var(--sub);display:flex;justify-content:space-between;gap:4px}
+.st h3{font-size:17px;line-height:1.2;margin:0;letter-spacing:-0.03em}
+.st p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.4;flex:1}
+.st.lock h3,.st.lock p{color:#b3ab9b}
+.slot{height:88px;display:flex;align-items:center;justify-content:center}
+.stamp{width:86px;height:86px;border-radius:50%;border:4px double var(--ink);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-14deg);font-weight:800;line-height:1;animation:pop .35s ease-out;background:rgba(207,31,44,.04)}
+.stamp i{font-style:normal;font-size:9.5px;letter-spacing:.06em}
+.stamp b{font-size:34px;letter-spacing:-0.03em;margin:2px 0}
+@keyframes pop{from{transform:rotate(-14deg) scale(1.7);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
+.get{width:100%;min-height:46px;border:0;border-radius:8px;background:var(--k);color:var(--y);font-size:14px}
+.redact{width:100%;display:grid;gap:6px}
+.redact span{height:12px;background:var(--k);border-radius:2px;opacity:.85}
+.redact span:nth-child(2){width:70%}
+.redact small{font-size:11.5px;color:#9a917f;text-align:center;margin-top:4px}
+</style>
+<section class="board">
+  <div class="wrap">
+    <div class="sh"><h2>증거 보드 · 스탬프</h2><small>부스 1 → 2 → 3 순서대로</small></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+.phoneSec{background:var(--k);padding:26px 0 10px}
+.phone{margin:0 auto;max-width:300px;background:#0b0c0e;border:3px solid #34363d;border-radius:44px;padding:14px 14px 22px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.island{width:92px;height:26px;background:#000;border-radius:14px;margin:0 auto 16px}
+.scr{background:radial-gradient(120% 70% at 50% 0%,#3b3f4a 0,#16171b 70%);border-radius:30px;padding:20px 16px 18px;color:#fff;text-align:center}
+.scr .lockic{font-size:12.5px;color:#c9cbd1;margin-bottom:4px}
+.scr .time{font-size:52px;line-height:1;font-weight:800;letter-spacing:-0.04em}
+.scr .noti{margin:14px 0;background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px;text-align:left;font-size:12.5px;line-height:1.4}
+.scr .noti b{display:block;font-size:12px;color:#d6d8de}
+.dots{display:flex;justify-content:center;gap:12px;margin:6px 0 10px}
+.dots span{width:42px;height:50px;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:var(--y)}
+.dots span.empty{color:rgba(255,255,255,.3)}
+.hint{font-size:12.5px;color:#c9cbd1;margin:0 0 12px;line-height:1.45}
 .ans{display:flex;gap:8px}
-.ans input{flex:1;font:800 24px "Pretendard",sans-serif;letter-spacing:.3em;text-align:center;min-height:54px;border-radius:14px;border:0;padding:0 8px}
-.ans button{min-height:54px;padding:0 18px;border:0;border-radius:14px;background:var(--y);color:var(--k)}
-.msg{min-height:20px;margin:8px 0 0;font-size:13.5px;color:#ffb3b8}
+.ans input{flex:1;font:800 22px "Pretendard",sans-serif;letter-spacing:.3em;text-align:center;min-height:50px;border-radius:14px;border:0;padding:0 6px;background:rgba(255,255,255,.92)}
+.ans button{min-height:50px;padding:0 16px;border:0;border-radius:14px;background:var(--y);color:var(--k)}
+.ans input:disabled,.ans button:disabled{opacity:.45}
+.msg{min-height:20px;margin:8px 0 0;font-size:12.5px;color:#ffb3b8}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 </style>
-<section class="code" id="codeSec">
+<section class="phoneSec" id="codeSec">
   <div class="wrap">
-    <div class="lockbox">
-      <h2>A의 휴대폰 잠금 해제</h2>
-      <p id="codeHint">스탬프를 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.</p>
-      <div class="digits" id="digits"></div>
-      <div class="ans"><input id="answer" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" aria-label="비밀번호 4자리" disabled><button type="button" id="check" disabled>열기</button></div>
-      <p class="msg" id="msg" role="status"></p>
+    <div class="phone">
+      <div class="island" aria-hidden="true"></div>
+      <div class="scr">
+        <div class="lockic">A의 휴대폰 · 잠김</div>
+        <div class="time">07:42</div>
+        <div class="noti"><b>카카오톡 · 알 수 없는 사용자</b>어제 잘 들어갔어? 그 음료 괜찮았지?</div>
+        <div class="dots" id="digits"></div>
+        <p class="hint" id="codeHint">스탬프를 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.</p>
+        <div class="ans"><input id="answer" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" aria-label="비밀번호 4자리" disabled><button type="button" id="check" disabled>열기</button></div>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-.solved{background:var(--paper);padding:12px 0 24px}
-.win{border-radius:24px;background:var(--y);padding:20px}
-.win small{font-size:13px}
-.win h2{font-size:30px;line-height:1.1;letter-spacing:-0.05em;margin:4px 0 8px}
-.win p{margin:0 0 6px;font-size:14.5px;line-height:1.55}
-.win .num{display:block;font-size:72px;line-height:1;letter-spacing:-0.045em;font-weight:800;margin:10px 0 4px}
-.win a.call{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:12px;background:var(--k);color:var(--y);border-radius:16px;text-decoration:none;font-weight:800}
+.solved{background:var(--k);padding:12px 0 24px}
+.win{position:relative;border-radius:6px;background:var(--paper);padding:22px 18px 20px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.closed{position:absolute;right:14px;top:14px;border:3px double var(--ink);color:var(--ink);font-weight:800;font-size:14px;padding:4px 10px;border-radius:6px;transform:rotate(9deg);animation:pop2 .4s ease-out}
+@keyframes pop2{from{transform:rotate(9deg) scale(1.8);opacity:0}to{transform:rotate(9deg) scale(1);opacity:1}}
+.win small{font-size:12.5px;color:var(--sub)}
+.win h2{font-size:26px;line-height:1.15;letter-spacing:-0.045em;margin:4px 0 8px;padding-right:72px}
+.win .num{display:inline-block;font-size:64px;line-height:1;letter-spacing:-0.045em;font-weight:800;margin:8px 0 10px;background:var(--y);padding:2px 10px;border-radius:6px}
+.win p{margin:0 0 6px;font-size:14.5px;line-height:1.55;color:#2f2c26}
+.win a.call{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:12px;background:var(--k);color:var(--y);border-radius:12px;text-decoration:none;font-weight:800}
 .after{display:grid;gap:10px;margin-top:12px}
-.after a,.after button{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:16px;text-decoration:none;font-weight:800;border:2px solid var(--k);background:#fff;color:var(--k)}
-.done-box{border-radius:16px;background:#fff8f8;border:2px solid #f3c4c8;color:var(--ink);text-align:center;padding:14px;font-weight:800}
+.after a,.after button{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid #f4efe2;background:transparent;color:#f4efe2}
+.done-box{border-radius:12px;border:2px solid var(--ink);color:#ff8f97;text-align:center;padding:14px;font-weight:800}
 </style>
 <section class="solved hide" id="solvedSec">
   <div class="wrap">
     <div class="win">
-      <small>사건 해결 · 비밀번호의 정체</small>
-      <h2>1342는<br>마약류 전화상담센터 번호</h2>
-      <span class="num">1342</span>
+      <span class="closed">사건 종결</span>
+      <small>잠금 해제 · 비밀번호의 정체</small>
+      <h2>비밀번호는<br>마약류 전화상담센터 번호</h2>
+      <span class="num" id="answerNum"></span>
       <p>마약 문제로 고민될 때 24시간 익명·비밀보장으로 상담받을 수 있어요. 본인뿐 아니라 가족·친구 일로도 이용할 수 있어요.</p>
       <p>운영진의 30초 브리핑을 들은 뒤 사후 설문에 참여하면 상품을 받을 수 있어요.</p>
-      <a class="call" href="tel:1342">1342 저장해 두기 · 전화 걸기</a>
+      <a class="call" id="callLink" href="#">상담센터 번호 저장해 두기 · 전화 걸기</a>
     </div>
     <div class="after">
       <a id="survey" class="hide" href="#">사후 설문 참여하기</a>
@@ -145,29 +185,28 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 </section>
 
 <style>
-.foot{background:var(--paper);color:var(--sub);font-size:12.5px;padding:8px 0 max(28px,calc(env(safe-area-inset-bottom,0px) + 16px))}
+.foot{background:var(--k);color:#9a9ca3;font-size:12.5px;padding:10px 0 max(28px,calc(env(safe-area-inset-bottom,0px) + 16px))}
 .foot p{margin:0 0 8px;line-height:1.5}
-.foot button{background:none;border:0;padding:6px 0;color:var(--sub);font:600 12.5px "Pretendard",sans-serif;text-decoration:underline}
+.foot button{background:none;border:0;padding:6px 0;color:#9a9ca3;font:600 12.5px "Pretendard",sans-serif;text-decoration:underline}
 </style>
 <footer class="foot">
   <div class="wrap">
     <p>이 수첩은 이 휴대폰 브라우저에만 저장돼요. 방문 기록을 지우거나 다른 브라우저로 열면 처음부터 다시 시작돼요.</p>
-    <p>마약 관련 고민이 있다면 24시간 익명 상담 1342 (용기한걸음센터)</p>
     <button type="button" id="resetBtn">운영진 메뉴 · 수첩 초기화</button>
   </div>
 </footer>
 
 <style>
-.ov{position:fixed;inset:0;background:rgba(10,10,12,.6);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
-.sheet{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:20px;margin-bottom:env(safe-area-inset-bottom,0px)}
+.ov{position:fixed;inset:0;background:rgba(10,10,12,.65);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
+.sheet{width:100%;max-width:386px;background:var(--paper);border-radius:20px;padding:20px;margin-bottom:env(safe-area-inset-bottom,0px);border-top:8px solid var(--y)}
 .sheet small{color:var(--sub);font-size:13px}
 .sheet h2{font-size:21px;margin:2px 0 4px;letter-spacing:-0.03em}
 .sheet p{margin:0 0 12px;font-size:14px;color:var(--sub)}
-.sheet input{width:100%;font:800 28px "Pretendard",sans-serif;letter-spacing:.4em;text-align:center;min-height:60px;border-radius:14px;border:2px solid var(--line);padding:0 8px}
+.sheet input{width:100%;font:800 28px "Pretendard",sans-serif;letter-spacing:.4em;text-align:center;min-height:60px;border-radius:12px;border:2px solid #d9d2c0;padding:0 8px;background:#fff}
 .sheet .err{min-height:20px;color:var(--ink);font-size:13.5px;margin:8px 0}
 .sheet .btns{display:grid;grid-template-columns:1fr 2fr;gap:8px}
-.sheet .btns button{min-height:52px;border-radius:14px;border:0}
-.sheet .no{background:var(--card);color:var(--k)}
+.sheet .btns button{min-height:52px;border-radius:12px;border:0}
+.sheet .no{background:#ece6d8;color:var(--k)}
 .sheet .yes{background:var(--k);color:var(--y)}
 </style>
 <div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
@@ -183,7 +222,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 
 <script>
 {
-  const KEY='csd-may-2027', SALT='csd-may-2027:', ANSWER='1342';
+  const KEY='csd-may-2027', SALT='csd-may-2027:';
   const SURVEY_URL='';
   const H={
     intro:'760dcedda3ffa940b3be0df25d8bc5328dad30ede1274c025be5f46862a7d114',
@@ -194,11 +233,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     admin:'5c6377899414fe974ca156fc0737d2b1c6444fc6d2ab9eacca6d8b539d335014'
   };
   const B=[
-    {k:'intro',step:'접수 · 부스1 앞',name:'사건 접수',m:'QR 사전 설문에 참여하고 수사 수첩 받기',d:'1'},
-    {k:'b1',step:'부스 1',name:'현장감식반',m:'술자리 사진 속 위험 신호 찾기 · 내 음료 지키는 법',d:'3'},
-    {k:'b2',step:'부스 2',name:'증거 분석실',m:'시야 왜곡 체험 · 노출 의심 상황 추리 퀴즈',d:'4'},
-    {k:'b3',step:'부스 3',name:'심리 프로파일링',m:'도움을 망설이는 이유 OX 오해 타파 퀴즈',d:'2'}
+    {k:'intro',step:'접수 · 부스1 앞',no:'증거 01',name:'사건 접수',m:'QR 사전 설문에 참여하고 수사 수첩 받기',d:'1'},
+    {k:'b1',step:'부스 1',no:'증거 02',name:'현장감식반',m:'술자리 사진 속 위험 신호 찾기 · 내 음료 지키는 법',d:'3'},
+    {k:'b2',step:'부스 2',no:'증거 03',name:'증거 분석실',m:'시야 왜곡 체험 · 노출 의심 상황 추리 퀴즈',d:'4'},
+    {k:'b3',step:'부스 3',no:'증거 04',name:'심리 프로파일링',m:'도움을 망설이는 이유 OX 오해 타파 퀴즈',d:'2'}
   ];
+  const ANSWER=B.map(b=>b.d).join('');
   const $=id=>document.getElementById(id);
   let S=null, mem=null;
   const load=()=>{try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return mem}};
@@ -213,20 +253,20 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     $('idCard').classList.toggle('hide',!joined);
     const st=joined?S.stamps:{};
     const n=B.filter(b=>st[b.k]).length;
-    if(joined){$('caseNo').textContent='사건번호 '+S.id;$('agent').textContent=S.name+' 수사관';$('prog').textContent=`스탬프 ${n}/4`}
+    if(joined){$('caseNo').textContent='수사관 신분증 · 사건번호 '+S.id;$('agent').textContent=S.name+' 수사관';$('prog').textContent=`스탬프 ${n}/4`;$('caseTag').textContent='사건번호 '+S.id}
     const next=B.find(b=>!st[b.k]);
     $('grid').innerHTML=B.map(b=>{
-      const done=st[b.k], on=joined&&next&&next.k===b.k;
-      const slot=done?`<div class="stamp"><b>${b.d}</b><i>${esc(b.name)}</i></div>`
+      const done=st[b.k], on=joined&&next&&next.k===b.k, lock=!done&&!on;
+      const slot=done?`<div class="stamp"><i>확인</i><b>${b.d}</b><i>${esc(b.name)}</i></div>`
         :on?`<button type="button" class="get" data-k="${b.k}">운영진 스탬프 받기</button>`
-        :`<span class="lock">${joined?'앞 단계를 먼저 마쳐요':'수사 시작 후 열려요'}</span>`;
-      return `<article class="st${done?' done':on?' on':''}"><span class="step">${b.step}</span><h3>${esc(b.name)}</h3><p>${esc(b.m)}</p><div class="slot">${slot}</div></article>`;
+        :`<div class="redact" aria-hidden="true"><span></span><span></span><small>${joined?'앞 단계 해결 후 공개':'수사 시작 후 공개'}</small></div>`;
+      return `<article class="st${done?' done':''}${lock?' lock':''}"><span class="step"><span>${b.step}</span><span>${b.no}</span></span><h3>${esc(b.name)}</h3><p>${esc(b.m)}</p><div class="slot">${slot}</div></article>`;
     }).join('');
     $('digits').innerHTML=B.map(b=>st[b.k]?`<span>${b.d}</span>`:`<span class="empty">?</span>`).join('');
     const all=n===4;
     $('answer').disabled=!all||!!S?.solved;$('check').disabled=!all||!!S?.solved;
     $('codeHint').textContent=S?.solved?'잠금 해제 완료!':all?'모은 숫자를 순서대로 조합해 비밀번호 4자리를 입력하세요.':'스탬프를 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.';
-    if(S?.solved)$('answer').value=ANSWER;
+    if(S?.solved){$('answer').value=ANSWER;$('answerNum').textContent=ANSWER;$('callLink').href='tel:'+ANSWER}
     $('solvedSec').classList.toggle('hide',!S?.solved);
     if(SURVEY_URL&&/^https:\/\//.test(SURVEY_URL)){$('survey').href=SURVEY_URL;$('survey').classList.remove('hide')}
     $('rewardBtn').classList.toggle('hide',!!S?.reward);
