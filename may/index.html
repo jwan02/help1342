@@ -48,7 +48,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     </div>
     <div class="id hide" id="idCard">
       <div><small id="caseNo">사건번호</small><strong id="agent">수사관</strong></div>
-      <span class="prog" id="prog">도장 0/4</span>
+      <span class="prog" id="prog">스탬프 0/4</span>
     </div>
   </div>
 </header>
@@ -82,7 +82,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <h2>사건 개요</h2>
       <p>축제 전야제 뒤풀이에서 평소 주량의 절반만 마셨는데, 갑자기 시야가 흐려지고 2시간의 기억이 끊긴 신입생 A. 다음 날 아침, 전날 바꾼 휴대폰 비밀번호가 떠오르지 않는다. 부스 세 곳을 돌며 숫자 단서를 모아 비밀번호 4자리를 찾아라.</p>
     </section>
-    <div class="sh"><h2>도장판</h2><small>부스 1 → 2 → 3 순서대로</small></div>
+    <div class="sh"><h2>스탬프</h2><small>부스 1 → 2 → 3 순서대로</small></div>
     <div class="grid" id="grid"></div>
   </div>
 </main>
@@ -106,7 +106,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   <div class="wrap">
     <div class="lockbox">
       <h2>A의 휴대폰 잠금 해제</h2>
-      <p id="codeHint">도장을 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.</p>
+      <p id="codeHint">스탬프를 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.</p>
       <div class="digits" id="digits"></div>
       <div class="ans"><input id="answer" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" aria-label="비밀번호 4자리" disabled><button type="button" id="check" disabled>열기</button></div>
       <p class="msg" id="msg" role="status"></p>
@@ -173,7 +173,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
   <div class="sheet">
     <small>운영진 전용</small>
-    <h2 id="pinTitle">도장 찍기</h2>
+    <h2 id="pinTitle">스탬프 찍기</h2>
     <p id="pinDesc">운영진이 부스 PIN 4자리를 입력해 주세요.</p>
     <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="운영진 PIN">
     <div class="err" id="pinErr" role="status"></div>
@@ -213,19 +213,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     $('idCard').classList.toggle('hide',!joined);
     const st=joined?S.stamps:{};
     const n=B.filter(b=>st[b.k]).length;
-    if(joined){$('caseNo').textContent='사건번호 '+S.id;$('agent').textContent=S.name+' 수사관';$('prog').textContent=`도장 ${n}/4`}
+    if(joined){$('caseNo').textContent='사건번호 '+S.id;$('agent').textContent=S.name+' 수사관';$('prog').textContent=`스탬프 ${n}/4`}
     const next=B.find(b=>!st[b.k]);
     $('grid').innerHTML=B.map(b=>{
       const done=st[b.k], on=joined&&next&&next.k===b.k;
       const slot=done?`<div class="stamp"><b>${b.d}</b><i>${esc(b.name)}</i></div>`
-        :on?`<button type="button" class="get" data-k="${b.k}">운영진 도장 받기</button>`
+        :on?`<button type="button" class="get" data-k="${b.k}">운영진 스탬프 받기</button>`
         :`<span class="lock">${joined?'앞 단계를 먼저 마쳐요':'수사 시작 후 열려요'}</span>`;
       return `<article class="st${done?' done':on?' on':''}"><span class="step">${b.step}</span><h3>${esc(b.name)}</h3><p>${esc(b.m)}</p><div class="slot">${slot}</div></article>`;
     }).join('');
     $('digits').innerHTML=B.map(b=>st[b.k]?`<span>${b.d}</span>`:`<span class="empty">?</span>`).join('');
     const all=n===4;
     $('answer').disabled=!all||!!S?.solved;$('check').disabled=!all||!!S?.solved;
-    $('codeHint').textContent=S?.solved?'잠금 해제 완료!':all?'모은 숫자를 순서대로 조합해 비밀번호 4자리를 입력하세요.':'도장을 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.';
+    $('codeHint').textContent=S?.solved?'잠금 해제 완료!':all?'모은 숫자를 순서대로 조합해 비밀번호 4자리를 입력하세요.':'스탬프를 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.';
     if(S?.solved)$('answer').value=ANSWER;
     $('solvedSec').classList.toggle('hide',!S?.solved);
     if(SURVEY_URL&&/^https:\/\//.test(SURVEY_URL)){$('survey').href=SURVEY_URL;$('survey').classList.remove('hide')}
@@ -261,7 +261,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   $('grid').addEventListener('click',e=>{
     const b=e.target.closest('.get');if(!b)return;
     const info=B.find(x=>x.k===b.dataset.k);
-    ask(info.k,`${info.name} 도장 찍기`,`${info.step} 운영진이 PIN 4자리를 입력해 주세요.`);
+    ask(info.k,`${info.name} 스탬프 찍기`,`${info.step} 운영진이 PIN 4자리를 입력해 주세요.`);
   });
   $('rewardBtn').addEventListener('click',()=>ask('reward','상품 수령 확인','브리핑과 사후 설문을 마쳤는지 확인한 뒤, 해결 담당 운영진이 PIN을 입력해 주세요.'));
   $('resetBtn').addEventListener('click',()=>ask('reset','수첩 초기화','총괄 운영진 PIN을 입력하면 이 휴대폰의 수첩이 지워져요.'));
