@@ -149,7 +149,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .drum span.c{font-size:38px;line-height:36px;color:var(--r)}
 .wheels.off{opacity:.45}
 .hint{font-size:13px;color:#d6d8de;line-height:1.5;margin:14px 0 12px;border-left:3px solid var(--r);padding:2px 0 2px 10px;text-align:left}
-.unlock{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--r);color:var(--k)}
+.unlock{width:100%;margin-top:14px;min-height:52px;border:0;border-radius:14px;background:var(--r);color:var(--k)}
 .unlock:disabled{background:#2c2f37;color:#7d8089}
 .msg{min-height:20px;margin:8px 0 0;font-size:12.5px;color:#ffb3b8;text-align:center}
 .shake{animation:shake .35s}
@@ -164,7 +164,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
         <div class="lstate"><i aria-hidden="true"></i><span id="lockState">잠김 · 단서를 모두 모으면 열 수 있어요</span></div>
         <div class="clues" id="clues"></div>
         <div class="wheels off" id="wheels"></div>
-        <p class="hint" id="hintBox">마약 범죄 신고는 국번 없이 네 자리. 1로 시작해 1로 끝나며, 0은 끝에서 두 번째 자리.</p>
         <button type="button" class="unlock" id="check" disabled>자물쇠 열기</button>
         <p class="msg" id="msg" role="status"></p>
       </div>
@@ -180,9 +179,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .end small{font-size:12.5px;color:var(--sub)}
 .end h2{font-family:var(--fd);font-size:24px;line-height:1.18;letter-spacing:-0.045em;margin:4px 0 10px;padding-right:76px}
 .end p{margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#22252b}
-.num{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}
+.num{display:flex;align-items:center;gap:14px;margin:8px 0 12px}
 .num b{font-family:var(--fe);font-weight:400;font-size:72px;line-height:.95;letter-spacing:.02em;background:var(--k);color:var(--r);padding:6px 12px 0;border-radius:6px}
-.num span{font-size:13px;color:var(--sub)}
+.num span{display:flex;flex-direction:column;gap:2px;font-size:13px;line-height:1.35;color:var(--sub)}
+.num span strong{font-family:var(--fd);font-size:16px;color:var(--k);letter-spacing:-0.03em}
 .end a.call{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:6px;background:var(--k);color:var(--r);border-radius:12px;text-decoration:none;font-weight:800}
 .steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
 .steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--w)}
@@ -202,7 +202,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
       <small>사건 결말</small>
       <h2>신고가 접수되어<br>A를 안전하게 찾았어요</h2>
       <p>A는 권유를 확실하게 거절하지 못한 것을 후회했어요. 수상한 권유는 단호하게 거절하고, 범죄가 의심되면 증거를 남겨 신고하세요.</p>
-      <div class="num"><b id="answerNum"></b><span>마약 범죄 신고 · 공소청<br>국번 없이</span></div>
+      <div class="num"><b id="answerNum"></b><span><strong>마약 범죄 신고</strong>공소청 · 국번 없이</span></div>
       <a class="call" id="callLink" href="#">신고 번호 저장해 두기 · 전화 걸기</a>
     </div>
     <div class="more">
@@ -308,7 +308,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     $('wheels').innerHTML=W.map((v,i)=>`<div class="wh"><button type="button" data-w="${i}" data-d="1" aria-label="${i+1}번째 숫자 올리기"${live?'':' disabled'}>▲</button><div class="drum" aria-label="${i+1}번째 숫자 ${v}"><span>${(v+9)%10}</span><span class="c">${v}</span><span>${(v+1)%10}</span></div><button type="button" data-w="${i}" data-d="-1" aria-label="${i+1}번째 숫자 내리기"${live?'':' disabled'}>▼</button></div>`).join('');
     $('check').disabled=!live;
     $('padlock').classList.toggle('ready',live);
-    $('lockState').textContent=S?.solved?'열림 · 사건 해결':all?'단서 4개 확보 · 힌트를 보고 순서를 맞춰 보세요':'잠김 · 단서를 모두 모으면 열 수 있어요';
+    $('lockState').textContent=S?.solved?'열림 · 사건 해결':all?'단서 4개 확보 · 다이얼을 맞춰 보세요':'잠김 · 단서를 모두 모으면 열 수 있어요';
     $('padlock').classList.toggle('open',!!S?.solved);
     if(S?.solved){$('answerNum').textContent=ANSWER;$('callLink').href='tel:'+ANSWER}
     $('solvedSec').classList.toggle('hide',!S?.solved);
@@ -364,7 +364,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   $('check').addEventListener('click',()=>{
     const v=W.join('');
     if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';render();setTimeout(()=>$('solvedSec').scrollIntoView({behavior:'smooth'}),500)}
-    else{$('msg').textContent='자물쇠가 열리지 않아요. 힌트를 다시 읽고 순서를 바꿔 보세요.';const a=$('wheels');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+    else{$('msg').textContent='자물쇠가 열리지 않아요. 모은 단서를 다시 확인해 보세요.';const a=$('wheels');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
   });
 
   S=load();render();
