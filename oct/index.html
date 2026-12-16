@@ -198,10 +198,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <style>
 .chatWrap{margin:0 auto 18px;max-width:340px}
 .chatLb{text-align:center;font-size:12.5px;color:var(--mute);margin:0 0 10px}
-.cphone{background:#0b0c0e;border:3px solid var(--line);border-radius:40px;padding:12px 10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-.cphone .island{width:84px;height:24px;background:#000;border-radius:14px;margin:0 auto 10px}
-.chat{background:#b2c7d9;border-radius:26px;overflow:hidden;color:#111}
-.chead{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#a9bfd1;font-size:15px;font-weight:800}
+.cphone{position:relative;background:#0b0c0e;border:3px solid var(--line);border-radius:40px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cphone .island{position:absolute;top:16px;left:50%;width:84px;height:24px;margin-left:-42px;background:#000;border-radius:14px;z-index:2}
+.chat{background:#b2c7d9;border-radius:32px;overflow:hidden;color:#111}
+.chead{display:flex;align-items:center;gap:8px;padding:46px 16px 12px;background:#a9bfd1;font-size:15px;font-weight:800}
 .chead span{font-size:13px;color:#4c5966;font-weight:600}
 .msgs{padding:10px 10px 14px;display:grid;gap:6px}
 .msgs .row{display:flex;gap:6px;align-items:flex-end}
