@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>캠퍼스 수사대 2탄 수사 수첩</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--k:#101114;--panel:#1a1c21;--line:#2c2f37;--r:#ff3b3b;--rd:#c8141f;--w:#f5f5f2;--mute:#9a9ca3;--paper:#fbfaf6;--sub:#62656c;--y:#ffd936}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--k);overflow-x:clip}
+body{margin:0;background:var(--k);color:var(--w);font:600 16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-text-size-adjust:100%}
+b,strong,h1,h2,h3{font-weight:800}
+.wrap{max-width:402px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+button{font:800 16px "Pretendard",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:relative;overflow:hidden;padding:max(30px,calc(env(safe-area-inset-top,0px) + 18px)) 0 22px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),var(--k)}
+.tape{position:absolute;left:-12%;top:8px;width:124%;height:30px;background:repeating-linear-gradient(-45deg,#fff 0 22px,var(--r) 22px 44px);display:flex;align-items:center;justify-content:center;transform:rotate(5deg);box-shadow:0 3px 0 rgba(0,0,0,.4)}
+.tape span{background:#fff;color:var(--rd);font-size:12px;font-weight:800;padding:2px 10px;letter-spacing:.08em;white-space:nowrap}
+.top .wrap{position:relative;padding-top:32px}
+.rec{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--w);border:1.5px solid var(--line);background:var(--panel);padding:4px 10px;border-radius:6px;margin-bottom:12px}
+.rec i{width:8px;height:8px;border-radius:50%;background:var(--r);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.top h1{font-size:44px;line-height:1.05;letter-spacing:-0.055em;margin:0}
+.top h1 span{display:inline-block;color:var(--k);background:var(--r);padding:0 .16em;border-radius:4px;transform:rotate(3deg);margin-left:.06em}
+.badge{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--r);border-radius:0 14px 14px 0;padding:12px 14px;margin-top:18px}
+.badge small{display:block;font-size:11.5px;color:var(--mute)}
+.badge strong{display:block;font-size:18px;letter-spacing:-0.02em;line-height:1.3}
+.prog{font-size:12.5px;color:#fff;background:var(--r);border-radius:8px;padding:5px 9px;white-space:nowrap;font-weight:800}
+.join{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:18px}
+.join label{display:block;font-size:14px;margin-bottom:8px}
+.join .row{display:flex;gap:8px}
+.join input{flex:1;font:600 16px "Pretendard",sans-serif;min-height:48px;border-radius:10px;border:1px solid var(--line);background:#0b0c0e;color:var(--w);padding:0 12px}
+.join button{min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--r);color:#fff}
+.join p{margin:8px 0 0;font-size:12.5px;color:var(--mute)}
+</style>
+<header class="top">
+  <div class="tape"><span>실종 사건 · 수사본부</span></div>
+  <div class="wrap">
+    <span class="rec"><i aria-hidden="true"></i>캠퍼스 수사대 2탄 · 수사 수첩</span>
+    <h1>사라진<span>A</span></h1>
+    <div class="join hide" id="join">
+      <label for="nick">수사관 이름(닉네임)을 정해 주세요</label>
+      <div class="row"><input id="nick" maxlength="12" placeholder="예: 포아로 박" autocomplete="off"><button type="button" id="start">수사 착수</button></div>
+      <p>실명이나 연락처는 적지 마세요. 이 수첩은 이 휴대폰에만 저장돼요.</p>
+    </div>
+    <div class="badge hide" id="idCard">
+      <div><small id="caseNo">담당 수사관</small><strong id="agent">수사관</strong></div>
+      <span class="prog" id="prog">스탬프 0/3</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.poster{background:var(--paper);color:var(--k);border-radius:6px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);margin-top:6px}
+.poster .hd{background:var(--r);color:#fff;display:flex;align-items:baseline;justify-content:space-between;padding:10px 16px}
+.poster .hd b{font-size:30px;letter-spacing:.2em;line-height:1}
+.poster .hd small{font-size:12px}
+.poster .bd{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 16px 6px}
+.sil{width:96px;height:118px;background:#e7e5df;border-radius:4px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;position:relative}
+.sil em{position:absolute;top:6px;left:0;right:0;text-align:center;font-style:normal;font-size:30px;font-weight:800;color:#b9b6ad}
+.facts{font-size:13px;line-height:1.45;display:grid;gap:6px;align-content:start}
+.facts span{display:block;color:var(--sub);font-size:11.5px}
+.poster p{margin:0;padding:8px 16px 16px;font-size:14px;line-height:1.6;color:#2b2d31}
+</style>
+<section class="posterSec">
+  <div class="wrap">
+    <article class="poster">
+      <div class="hd"><b>실종</b><small id="caseTag">사건번호 미발급</small></div>
+      <div class="bd">
+        <div class="sil" aria-hidden="true"><em>A</em><svg viewBox="0 0 96 96" width="96" height="96"><circle cx="48" cy="40" r="18" fill="#9c988d"/><path d="M14 96c3-22 17-34 34-34s31 12 34 34z" fill="#9c988d"/></svg></div>
+        <div class="facts">
+          <div><span>마지막 연락</span>축제 전날 밤</div>
+          <div><span>마지막으로 받은 메시지</span>“축제 애프터파티 초대장”, “하루 2시간 고수익 알바” DM</div>
+        </div>
+      </div>
+      <p>A의 휴대폰에서 사라지기 전 마지막으로 받은 권유 메시지를 찾아내고, 사건 시계를 그날 밤으로 되감아 A가 거절하지 못한 권유를 대신 거절하며 위치 단서를 모은 뒤, 드러난 계정과 장소를 증거로 정리해 신고하라.</p>
+    </article>
+  </div>
+</section>
+
+<style>
+.tlSec{padding:28px 0 8px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 14px}
+.sh h2{font-size:22px;letter-spacing:-0.035em;margin:0}
+.sh small{color:var(--mute);font-size:12.5px}
+.tl{position:relative;list-style:none;margin:0;padding:0 0 0 30px}
+.tl::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 10px)}
+.ev{position:relative;margin-bottom:14px}
+.ev::before{content:"";position:absolute;left:-26px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--k);border:3px solid var(--line)}
+.ev.on::before{border-color:var(--r);box-shadow:0 0 0 4px rgba(255,59,59,.2)}
+.ev.done::before{background:var(--r);border-color:var(--r)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+.ev.on .card{border-color:var(--r)}
+.ev.lock .card{opacity:.55}
+.card .step{display:block;font-size:11.5px;color:var(--mute)}
+.card h3{font-size:17px;margin:2px 0 4px;letter-spacing:-0.03em;line-height:1.25}
+.card p{margin:0;font-size:12.5px;color:#c4c6cc;line-height:1.4}
+.mark{height:84px;display:flex;align-items:center;justify-content:center}
+.stamp{width:88px;padding:8px 0;border:3px solid var(--r);color:var(--r);border-radius:6px;text-align:center;transform:rotate(-10deg);line-height:1;font-weight:800;animation:pop .35s ease-out;background:rgba(255,59,59,.06)}
+.stamp i{display:block;font-style:normal;font-size:10px;letter-spacing:.08em}
+.stamp b{display:block;font-size:32px;margin:3px 0}
+@keyframes pop{from{transform:rotate(-10deg) scale(1.7);opacity:0}to{transform:rotate(-10deg) scale(1);opacity:1}}
+.get{width:92px;min-height:64px;border:0;border-radius:10px;background:var(--r);color:#fff;font-size:13.5px;line-height:1.3;padding:6px}
+.locked{width:92px;text-align:center;font-size:11.5px;color:var(--mute)}
+.locked span{display:block;height:10px;background:#34363e;border-radius:2px;margin:0 6px 6px}
+</style>
+<section class="tlSec">
+  <div class="wrap">
+    <div class="sh"><h2>수사 타임라인 · 스탬프</h2><small>접수 → 파트 1 → 2 → 3</small></div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<style>
+.lockSec{padding:16px 0 10px}
+.padlock{position:relative;margin:24px auto 0;max-width:330px}
+.shackle{width:150px;height:96px;margin:0 auto -14px;border:16px solid #8b8e96;border-bottom:0;border-radius:80px 80px 0 0;transition:transform .5s}
+.padlock.open .shackle{transform:translateY(-22px) rotate(-14deg);transform-origin:right bottom}
+.body{background:linear-gradient(#2a2c33,#1d1f24);border:1px solid #3a3d46;border-radius:24px;padding:20px 16px 18px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.body .lb{font-size:12.5px;color:var(--mute);margin-bottom:10px}
+.clues{display:flex;justify-content:center;gap:8px;margin-bottom:12px}
+.clues span{width:46px;height:54px;border-radius:10px;background:#0b0c0e;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:var(--r)}
+.clues span.empty{color:#3f424b}
+.hint{font-size:13px;color:#d6d8de;line-height:1.5;margin:0 0 12px;background:#0b0c0e;border-radius:10px;padding:10px 12px;text-align:left}
+.hint b{color:var(--r)}
+.ans{display:flex;gap:8px}
+.ans input{flex:1;font:800 22px "Pretendard",sans-serif;letter-spacing:.3em;text-align:center;min-height:50px;border-radius:12px;border:0;padding:0 6px;background:#f5f5f2;color:var(--k)}
+.ans button{min-height:50px;padding:0 16px;border:0;border-radius:12px;background:var(--r);color:#fff}
+.ans input:disabled,.ans button:disabled{opacity:.4}
+.msg{min-height:20px;margin:8px 0 0;font-size:12.5px;color:#ffb3b8}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<section class="lockSec" id="codeSec">
+  <div class="wrap">
+    <div class="sh"><h2>신고 번호 자물쇠</h2><small>숫자 단서 4개</small></div>
+    <div class="padlock" id="padlock">
+      <div class="shackle" aria-hidden="true"></div>
+      <div class="body">
+        <div class="lb" id="lockState">잠김 · 단서를 모두 모으면 열 수 있어요</div>
+        <div class="clues" id="clues"></div>
+        <p class="hint" id="hintBox"><b>힌트</b> 마약 범죄 신고는 국번 없이 네 자리. 1로 시작해 1로 끝나며, 0은 끝에서 두 번째 자리.</p>
+        <div class="ans"><input id="answer" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" aria-label="자물쇠 번호 4자리" disabled><button type="button" id="check" disabled>열기</button></div>
+        <p class="msg" id="msg" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.solved{padding:14px 0 24px}
+.end{position:relative;background:var(--paper);color:var(--k);border-radius:6px;padding:22px 18px 20px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.found{position:absolute;right:14px;top:14px;border:3px solid var(--rd);color:var(--rd);font-weight:800;font-size:14px;padding:4px 10px;border-radius:6px;transform:rotate(9deg);animation:pop2 .4s ease-out}
+@keyframes pop2{from{transform:rotate(9deg) scale(1.8);opacity:0}to{transform:rotate(9deg) scale(1);opacity:1}}
+.end small{font-size:12.5px;color:var(--sub)}
+.end h2{font-size:25px;line-height:1.18;letter-spacing:-0.045em;margin:4px 0 10px;padding-right:76px}
+.end p{margin:0 0 8px;font-size:14.5px;line-height:1.6;color:#2b2d31}
+.num{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px}
+.num b{font-size:60px;line-height:1;letter-spacing:-0.045em;background:var(--r);color:#fff;padding:2px 10px;border-radius:6px}
+.num span{font-size:13px;color:var(--sub)}
+.end a.call{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:6px;background:var(--k);color:#fff;border-radius:12px;text-decoration:none;font-weight:800}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.steps li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--w)}
+.steps li small{display:block;color:var(--mute);font-size:12.5px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.more a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:var(--w);text-align:center}
+.more a small{display:block;font-size:11.5px;color:var(--mute)}
+.more a b{display:block;font-size:22px;letter-spacing:-0.02em}
+.after{display:grid;gap:10px;margin-top:12px}
+.after a,.after button{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--w);background:transparent;color:var(--w)}
+.done-box{border-radius:12px;border:2px solid var(--r);color:#ff8f97;text-align:center;padding:14px;font-weight:800}
+</style>
+<section class="solved hide" id="solvedSec">
+  <div class="wrap">
+    <div class="end">
+      <span class="found">A 발견</span>
+      <small>사건 결말</small>
+      <h2>신고가 접수되어<br>A를 안전하게 찾았어요</h2>
+      <p>A는 권유를 확실하게 거절하지 못한 것을 후회했어요. 수상한 권유는 단호하게 거절하고, 범죄가 의심되면 증거를 남겨 신고하세요.</p>
+      <div class="num"><b id="answerNum"></b><span>마약 범죄 신고 · 공소청<br>국번 없이</span></div>
+      <a class="call" id="callLink" href="#">신고 번호 저장해 두기 · 전화 걸기</a>
+    </div>
+    <div class="more">
+      <a href="tel:112"><small>경찰청</small><b>112</b></a>
+      <a href="tel:125"><small>관세청</small><b>125</b></a>
+      <a href="tel:1342"><small>24시간 익명 상담</small><b>1342</b></a>
+    </div>
+    <ul class="steps">
+      <li>‘싫어요!’ 팻말 포토존<small>해결 부스에서 사진을 찍어 보세요</small></li>
+      <li>사후 설문 · 만족도 조사<small>QR로 응답한 뒤 운영진에게 보여 주세요</small></li>
+    </ul>
+    <div class="after">
+      <a id="survey" class="hide" href="#">사후 설문 참여하기</a>
+      <button type="button" id="rewardBtn">상품 수령 확인 (운영진)</button>
+      <div class="done-box hide" id="rewardDone"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{color:var(--mute);font-size:12.5px;padding:10px 0 max(28px,calc(env(safe-area-inset-bottom,0px) + 16px))}
+.foot p{margin:0 0 8px;line-height:1.5}
+.foot button{background:none;border:0;padding:6px 0;color:var(--mute);font:600 12.5px "Pretendard",sans-serif;text-decoration:underline}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <p>이 수첩은 이 휴대폰 브라우저에만 저장돼요. 방문 기록을 지우거나 다른 브라우저로 열면 처음부터 다시 시작돼요.</p>
+    <button type="button" id="resetBtn">운영진 메뉴 · 수첩 초기화</button>
+  </div>
+</footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
+.sheet{width:100%;max-width:386px;background:var(--panel);color:var(--w);border:1px solid var(--line);border-top:6px solid var(--r);border-radius:20px;padding:20px;margin-bottom:env(safe-area-inset-bottom,0px)}
+.sheet small{color:var(--mute);font-size:13px}
+.sheet h2{font-size:21px;margin:2px 0 4px;letter-spacing:-0.03em}
+.sheet p{margin:0 0 12px;font-size:14px;color:#c4c6cc}
+.sheet input{width:100%;font:800 28px "Pretendard",sans-serif;letter-spacing:.4em;text-align:center;min-height:60px;border-radius:12px;border:1px solid var(--line);padding:0 8px;background:#0b0c0e;color:var(--w)}
+.sheet .err{min-height:20px;color:#ff8f97;font-size:13.5px;margin:8px 0}
+.sheet .btns{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.sheet .btns button{min-height:52px;border-radius:12px;border:0}
+.sheet .no{background:#2c2f37;color:var(--w)}
+.sheet .yes{background:var(--r);color:#fff}
+</style>
+<div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="sheet">
+    <small>운영진 전용</small>
+    <h2 id="pinTitle">스탬프 찍기</h2>
+    <p id="pinDesc">운영진이 PIN 4자리를 입력해 주세요.</p>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="운영진 PIN">
+    <div class="err" id="pinErr" role="status"></div>
+    <div class="btns"><button type="button" class="no" id="pinNo">취소</button><button type="button" class="yes" id="pinYes">확인</button></div>
+  </div>
+</div>
+
+<script>
+{
+  const KEY='csd-oct-2027', SALT='csd-oct-2027:';
+  const SURVEY_URL='';
+  const H={
+    intro:'a55d2acaba3016f96956e1ef1f2e5d88e30ec1c948e7bce08de7b91f68fa1a68',
+    p1:'33622a616d1290369c9ca18203fe6ca3b5fbf130866f0a1d90a390ad174909be',
+    p2:'d0588e7fa7f2c67c408b6dd86607782fb57b884d8b43ddf43b78be431d5ed55c',
+    p3:'ccf767737010eed58454cc8e16991f355d08f2385df89959a008f92c9a57c6a9',
+    end:'472a610964a23979ccef40de8aaf5a75edd0990f92b693599101989f8b52887d',
+    admin:'357c85445fb91b0abb94b8ed2ff924fe9ee451a75d215545027f4c5c809e9a8b'
+  };
+  const B=[
+    {k:'intro',step:'사건 접수',name:'사건 접수 · 브리핑',m:'사전 설문 응답 후 수사 수첩 받기',d:'1',mark:'접수',stamp:false},
+    {k:'p1',step:'파트 1',name:'수상한 메시지 판별',m:'A의 휴대폰 메시지 카드 중 마약 권유 신호 찾기',d:'3',mark:'판별',stamp:true},
+    {k:'p2',step:'파트 2',name:'거절 폭탄',m:'권유 멘트에 거절 한마디 하고 폭탄 넘기기',d:'0',mark:'거절',stamp:true},
+    {k:'p3',step:'파트 3',name:'증거 정리 · 신고',m:'신고에 필요한 증거 카드 고르기 · 신고 전화 연습',d:'1',mark:'신고',stamp:true}
+  ];
+  const ANSWER=B.map(b=>b.d).join('');
+  const $=id=>document.getElementById(id);
+  let S=null, mem=null;
+  const load=()=>{try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return mem}};
+  const save=()=>{mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const hash=async p=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  const tm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+
+  function render(){
+    const joined=!!S;
+    $('join').classList.toggle('hide',joined);
+    $('idCard').classList.toggle('hide',!joined);
+    const st=joined?S.stamps:{};
+    const parts=B.filter(b=>b.stamp&&st[b.k]).length;
+    if(joined){$('caseNo').textContent='담당 수사관 · 사건번호 '+S.id;$('agent').textContent=S.name+' 수사관';$('prog').textContent=(st.intro?'':'접수 전 · ')+`스탬프 ${parts}/3`;$('caseTag').textContent='사건번호 '+S.id}
+    const next=B.find(b=>!st[b.k]);
+    $('tl').innerHTML=B.map(b=>{
+      const done=st[b.k], on=joined&&next&&next.k===b.k, lock=!done&&!on;
+      const mark=done?`<div class="stamp"><i>${b.mark}</i><b>${b.d}</b><i>${tm(done)}</i></div>`
+        :on?`<button type="button" class="get" data-k="${b.k}">운영진<br>${b.stamp?'스탬프 받기':'접수 확인'}</button>`
+        :`<div class="locked" aria-hidden="true"><span></span><span></span>${joined?'앞 단계 후':'착수 후'}</div>`;
+      return `<li class="ev${done?' done':''}${on?' on':''}${lock?' lock':''}"><div class="card"><div><span class="step">${b.step} · 단서 0${B.indexOf(b)+1}</span><h3>${esc(b.name)}</h3><p>${esc(b.m)}</p></div><div class="mark">${mark}</div></div></li>`;
+    }).join('');
+    const n=B.filter(b=>st[b.k]).length, all=n===B.length;
+    $('clues').innerHTML=B.map(b=>st[b.k]?`<span>${b.d}</span>`:`<span class="empty">?</span>`).join('');
+    $('answer').disabled=!all||!!S?.solved;$('check').disabled=!all||!!S?.solved;
+    $('lockState').textContent=S?.solved?'열림 · 사건 해결':all?'단서 4개 확보 · 힌트를 보고 순서를 맞춰 보세요':'잠김 · 단서를 모두 모으면 열 수 있어요';
+    $('padlock').classList.toggle('open',!!S?.solved);
+    if(S?.solved){$('answer').value=ANSWER;$('answerNum').textContent=ANSWER;$('callLink').href='tel:'+ANSWER}
+    $('solvedSec').classList.toggle('hide',!S?.solved);
+    if(SURVEY_URL&&/^https:\/\//.test(SURVEY_URL)){$('survey').href=SURVEY_URL;$('survey').classList.remove('hide')}
+    $('rewardBtn').classList.toggle('hide',!!S?.reward);
+    $('rewardDone').classList.toggle('hide',!S?.reward);
+    if(S?.reward)$('rewardDone').textContent=`상품 수령 완료 · ${tm(S.reward)}`;
+  }
+
+  let pending=null;
+  function ask(kind,title,desc){
+    pending=kind;$('pinTitle').textContent=title;$('pinDesc').textContent=desc;
+    $('pin').value='';$('pinErr').textContent='';$('ov').classList.remove('hide');
+    setTimeout(()=>$('pin').focus(),50);
+  }
+  const close=()=>{$('ov').classList.add('hide');pending=null};
+  $('pinNo').addEventListener('click',close);
+  $('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+  async function confirmPin(){
+    const p=$('pin').value.trim();
+    if(!/^\d{4}$/.test(p)){$('pinErr').textContent='숫자 4자리를 입력해 주세요.';return}
+    const target=pending==='reward'?'end':pending==='reset'?'admin':pending;
+    let ok=false;
+    try{ok=(await hash(p))===H[target]}catch(e){$('pinErr').textContent='이 브라우저에서는 확인할 수 없어요. 사파리나 크롬으로 열어 주세요.';return}
+    if(!ok){$('pinErr').textContent='PIN이 맞지 않아요.';$('pin').value='';return}
+    const now=Date.now();
+    if(pending==='reward'){S.reward=now}
+    else if(pending==='reset'){S=null;mem=null;try{localStorage.removeItem(KEY)}catch(e){}close();render();return}
+    else{S.stamps[pending]=now}
+    save();close();render();
+  }
+  $('pinYes').addEventListener('click',confirmPin);
+  $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')confirmPin()});
+  $('tl').addEventListener('click',e=>{
+    const b=e.target.closest('.get');if(!b)return;
+    const info=B.find(x=>x.k===b.dataset.k);
+    ask(info.k,info.stamp?`${info.name} 스탬프 찍기`:'사건 접수 확인',`${info.step} 담당 운영진이 PIN 4자리를 입력해 주세요.`);
+  });
+  $('rewardBtn').addEventListener('click',()=>ask('reward','상품 수령 확인','사후 설문을 마쳤는지 확인한 뒤, 해결 담당 운영진이 PIN을 입력해 주세요.'));
+  $('resetBtn').addEventListener('click',()=>ask('reset','수첩 초기화','총괄 운영진 PIN을 입력하면 이 휴대폰의 수첩이 지워져요.'));
+
+  $('start').addEventListener('click',()=>{
+    const v=$('nick').value.trim();
+    if(!v){$('nick').focus();$('nick').placeholder='닉네임을 입력해 주세요';return}
+    S={id:'B-'+String(Math.floor(1000+Math.random()*9000)),name:v.slice(0,12),stamps:{},solved:null,reward:null,created:Date.now()};
+    save();render();
+  });
+  $('nick').addEventListener('keydown',e=>{if(e.key==='Enter')$('start').click()});
+  $('check').addEventListener('click',()=>{
+    const v=$('answer').value.trim();
+    if(!/^\d{4}$/.test(v)){$('msg').textContent='숫자 4자리를 입력해 주세요.';return}
+    if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';render();setTimeout(()=>$('solvedSec').scrollIntoView({behavior:'smooth'}),500)}
+    else{$('msg').textContent='자물쇠가 열리지 않아요. 힌트를 다시 읽고 순서를 바꿔 보세요.';const a=$('answer');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+  });
+  $('answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('check').click()});
+
+  S=load();render();
+}
+</script>
+</body>
+</html>
