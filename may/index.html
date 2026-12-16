@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
+<title>캠퍼스 수사대 수사 수첩</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light;--y:#ffd936;--k:#121316;--bg:#17181c;--paper:#ffffff;--sub:#5a5d64;--line:#e6e7eb;--ink:#d8232f;--card:#f3f4f6}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--k);font:600 16px/1.55 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-0.01em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-text-size-adjust:100%}
+b,strong,h1,h2,h3{font-weight:800}
+.wrap{max-width:440px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+button{font:800 16px "Pretendard",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{color:#fff;padding:max(24px,calc(env(safe-area-inset-top,0px) + 12px)) 0 18px}
+.tag{display:inline-block;font-weight:800;font-size:13px;background:var(--y);color:var(--k);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.top h1{font-size:40px;line-height:1.06;letter-spacing:-0.055em;margin:0 0 10px}
+.top h1 span{display:inline-block;background:var(--y);color:var(--k);padding:0 .14em;border-radius:.14em;transform:rotate(-3deg)}
+.id{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#26272d;border-radius:18px;padding:12px 14px;margin-top:14px}
+.id small{display:block;color:#b9bbc2;font-size:12px}
+.id strong{font-size:18px;letter-spacing:-0.02em}
+.prog{font-size:13px;color:var(--k);background:var(--y);border-radius:999px;padding:4px 10px;white-space:nowrap;font-weight:800}
+.join{background:#26272d;border-radius:18px;padding:14px;margin-top:14px}
+.join label{display:block;font-size:14px;margin-bottom:8px}
+.join .row{display:flex;gap:8px}
+.join input{flex:1;font:600 16px "Pretendard",sans-serif;min-height:48px;border-radius:12px;border:0;padding:0 12px}
+.join button{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--y);color:var(--k)}
+.join p{margin:8px 0 0;font-size:12.5px;color:#b9bbc2}
+</style>
+<header class="top">
+  <div class="wrap">
+    <span class="tag">캠퍼스 수사대 1탄 · 수사 수첩</span>
+    <h1>사라진 기억의<br><span>암호</span></h1>
+    <div class="join hide" id="join">
+      <label for="nick">수사관 이름(닉네임)을 정해 주세요</label>
+      <div class="row"><input id="nick" maxlength="12" placeholder="예: 셜록 김" autocomplete="off"><button type="button" id="start">수사 시작</button></div>
+      <p>실명이나 연락처는 적지 마세요. 이 수첩은 이 휴대폰에만 저장돼요.</p>
+    </div>
+    <div class="id hide" id="idCard">
+      <div><small id="caseNo">사건번호</small><strong id="agent">수사관</strong></div>
+      <span class="prog" id="prog">도장 0/4</span>
+    </div>
+  </div>
+</header>
+
+<style>
+.paper{background:var(--paper);border-radius:28px 28px 0 0;padding:24px 0 8px}
+.case{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:18px}
+.case h2{font-size:17px;margin:0 0 4px}
+.case p{margin:0;font-size:14px;line-height:1.55;color:#33353b}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin:0 0 10px}
+.sh h2{font-size:21px;letter-spacing:-0.035em;margin:0}
+.sh small{color:var(--sub);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st{border:2px dashed var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:228px;position:relative}
+.st.on{border-style:solid;border-color:var(--k)}
+.st.done{border-style:solid;border-color:#f3c4c8;background:#fff8f8}
+.st .step{font-size:12px;color:var(--sub)}
+.st h3{font-size:17px;line-height:1.2;margin:0;letter-spacing:-0.03em}
+.st p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.4;flex:1}
+.slot{height:86px;display:flex;align-items:center;justify-content:center}
+.stamp{width:84px;height:84px;border-radius:50%;border:4px solid var(--ink);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);font-weight:800;line-height:1;animation:pop .35s ease-out}
+.stamp b{font-size:34px;letter-spacing:-0.03em}
+.stamp i{font-style:normal;font-size:10px;margin-top:3px}
+@keyframes pop{from{transform:rotate(-12deg) scale(1.6);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.get{width:100%;min-height:44px;border:0;border-radius:12px;background:var(--k);color:var(--y);font-size:14px}
+.lock{font-size:12.5px;color:#9a9ca3;text-align:center;width:100%}
+</style>
+<main class="paper">
+  <div class="wrap">
+    <section class="case">
+      <h2>사건 개요</h2>
+      <p>축제 전야제 뒤풀이에서 평소 주량의 절반만 마셨는데, 갑자기 시야가 흐려지고 2시간의 기억이 끊긴 신입생 A. 다음 날 아침, 전날 바꾼 휴대폰 비밀번호가 떠오르지 않는다. 부스 세 곳을 돌며 숫자 단서를 모아 비밀번호 4자리를 찾아라.</p>
+    </section>
+    <div class="sh"><h2>도장판</h2><small>부스 1 → 2 → 3 순서대로</small></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<style>
+.code{background:var(--paper);padding:20px 0 8px}
+.lockbox{background:var(--k);color:#fff;border-radius:24px;padding:18px}
+.lockbox h2{font-size:19px;margin:0 0 4px}
+.lockbox p{margin:0 0 14px;font-size:13.5px;color:#c9cbd1}
+.digits{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.digits span{height:56px;border-radius:14px;background:#26272d;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--y)}
+.digits span.empty{color:#4a4b52}
+.ans{display:flex;gap:8px}
+.ans input{flex:1;font:800 24px "Pretendard",sans-serif;letter-spacing:.3em;text-align:center;min-height:54px;border-radius:14px;border:0;padding:0 8px}
+.ans button{min-height:54px;padding:0 18px;border:0;border-radius:14px;background:var(--y);color:var(--k)}
+.msg{min-height:20px;margin:8px 0 0;font-size:13.5px;color:#ffb3b8}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+</style>
+<section class="code" id="codeSec">
+  <div class="wrap">
+    <div class="lockbox">
+      <h2>A의 휴대폰 잠금 해제</h2>
+      <p id="codeHint">도장을 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.</p>
+      <div class="digits" id="digits"></div>
+      <div class="ans"><input id="answer" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" aria-label="비밀번호 4자리" disabled><button type="button" id="check" disabled>열기</button></div>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.solved{background:var(--paper);padding:12px 0 24px}
+.win{border-radius:24px;background:var(--y);padding:20px}
+.win small{font-size:13px}
+.win h2{font-size:30px;line-height:1.1;letter-spacing:-0.05em;margin:4px 0 8px}
+.win p{margin:0 0 6px;font-size:14.5px;line-height:1.55}
+.win .num{display:block;font-size:72px;line-height:1;letter-spacing:-0.045em;font-weight:800;margin:10px 0 4px}
+.win a.call{display:flex;justify-content:center;align-items:center;min-height:52px;margin-top:12px;background:var(--k);color:var(--y);border-radius:16px;text-decoration:none;font-weight:800}
+.after{display:grid;gap:10px;margin-top:12px}
+.after a,.after button{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:16px;text-decoration:none;font-weight:800;border:2px solid var(--k);background:#fff;color:var(--k)}
+.done-box{border-radius:16px;background:#fff8f8;border:2px solid #f3c4c8;color:var(--ink);text-align:center;padding:14px;font-weight:800}
+</style>
+<section class="solved hide" id="solvedSec">
+  <div class="wrap">
+    <div class="win">
+      <small>사건 해결 · 비밀번호의 정체</small>
+      <h2>1342는<br>마약류 전화상담센터 번호</h2>
+      <span class="num">1342</span>
+      <p>마약 문제로 고민될 때 24시간 익명·비밀보장으로 상담받을 수 있어요. 본인뿐 아니라 가족·친구 일로도 이용할 수 있어요.</p>
+      <p>운영진의 30초 브리핑을 들은 뒤 사후 설문에 참여하면 상품을 받을 수 있어요.</p>
+      <a class="call" href="tel:1342">1342 저장해 두기 · 전화 걸기</a>
+    </div>
+    <div class="after">
+      <a id="survey" class="hide" href="#">사후 설문 참여하기</a>
+      <button type="button" id="rewardBtn">상품 수령 확인 (운영진)</button>
+      <div class="done-box hide" id="rewardDone"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--paper);color:var(--sub);font-size:12.5px;padding:8px 0 max(28px,calc(env(safe-area-inset-bottom,0px) + 16px))}
+.foot p{margin:0 0 8px;line-height:1.5}
+.foot button{background:none;border:0;padding:6px 0;color:var(--sub);font:600 12.5px "Pretendard",sans-serif;text-decoration:underline}
+</style>
+<footer class="foot">
+  <div class="wrap">
+    <p>이 수첩은 이 휴대폰 브라우저에만 저장돼요. 방문 기록을 지우거나 다른 브라우저로 열면 처음부터 다시 시작돼요.</p>
+    <p>마약 관련 고민이 있다면 24시간 익명 상담 1342 (용기한걸음센터)</p>
+    <button type="button" id="resetBtn">운영진 메뉴 · 수첩 초기화</button>
+  </div>
+</footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(10,10,12,.6);display:flex;align-items:flex-end;justify-content:center;z-index:9;padding:16px}
+.sheet{width:100%;max-width:420px;background:#fff;border-radius:24px;padding:20px;margin-bottom:env(safe-area-inset-bottom,0px)}
+.sheet small{color:var(--sub);font-size:13px}
+.sheet h2{font-size:21px;margin:2px 0 4px;letter-spacing:-0.03em}
+.sheet p{margin:0 0 12px;font-size:14px;color:var(--sub)}
+.sheet input{width:100%;font:800 28px "Pretendard",sans-serif;letter-spacing:.4em;text-align:center;min-height:60px;border-radius:14px;border:2px solid var(--line);padding:0 8px}
+.sheet .err{min-height:20px;color:var(--ink);font-size:13.5px;margin:8px 0}
+.sheet .btns{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.sheet .btns button{min-height:52px;border-radius:14px;border:0}
+.sheet .no{background:var(--card);color:var(--k)}
+.sheet .yes{background:var(--k);color:var(--y)}
+</style>
+<div class="ov hide" id="ov" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+  <div class="sheet">
+    <small>운영진 전용</small>
+    <h2 id="pinTitle">도장 찍기</h2>
+    <p id="pinDesc">운영진이 부스 PIN 4자리를 입력해 주세요.</p>
+    <input id="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="운영진 PIN">
+    <div class="err" id="pinErr" role="status"></div>
+    <div class="btns"><button type="button" class="no" id="pinNo">취소</button><button type="button" class="yes" id="pinYes">확인</button></div>
+  </div>
+</div>
+
+<script>
+{
+  const KEY='csd-may-2027', SALT='csd-may-2027:', ANSWER='1342';
+  const SURVEY_URL='';
+  const H={
+    intro:'760dcedda3ffa940b3be0df25d8bc5328dad30ede1274c025be5f46862a7d114',
+    b1:'0e3e5d7baae673a3c2aa622202bcf3174eaf24d402227349e13a3cd8f17fffcd',
+    b2:'fb0c9bf30df83e822679b04398a7489a13e6995465db6c26b33a69f77f9a3880',
+    b3:'4575490172b695dc14b39bb6cb3a2bd3b779b8e057b2fa72397f39b8c976249f',
+    end:'512ad5abfdccd0198e8974fc698da82eadcff52fdfd36184779f66218806bb50',
+    admin:'5c6377899414fe974ca156fc0737d2b1c6444fc6d2ab9eacca6d8b539d335014'
+  };
+  const B=[
+    {k:'intro',step:'접수 · 부스1 앞',name:'사건 접수',m:'QR 사전 설문에 참여하고 수사 수첩 받기',d:'1'},
+    {k:'b1',step:'부스 1',name:'현장감식반',m:'술자리 사진 속 위험 신호 찾기 · 내 음료 지키는 법',d:'3'},
+    {k:'b2',step:'부스 2',name:'증거 분석실',m:'시야 왜곡 체험 · 노출 의심 상황 추리 퀴즈',d:'4'},
+    {k:'b3',step:'부스 3',name:'심리 프로파일링',m:'도움을 망설이는 이유 OX 오해 타파 퀴즈',d:'2'}
+  ];
+  const $=id=>document.getElementById(id);
+  let S=null, mem=null;
+  const load=()=>{try{const v=localStorage.getItem(KEY);return v?JSON.parse(v):null}catch(e){return mem}};
+  const save=()=>{mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const hash=async p=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(SALT+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  const tm=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+
+  function render(){
+    const joined=!!S;
+    $('join').classList.toggle('hide',joined);
+    $('idCard').classList.toggle('hide',!joined);
+    const st=joined?S.stamps:{};
+    const n=B.filter(b=>st[b.k]).length;
+    if(joined){$('caseNo').textContent='사건번호 '+S.id;$('agent').textContent=S.name+' 수사관';$('prog').textContent=`도장 ${n}/4`}
+    const next=B.find(b=>!st[b.k]);
+    $('grid').innerHTML=B.map(b=>{
+      const done=st[b.k], on=joined&&next&&next.k===b.k;
+      const slot=done?`<div class="stamp"><b>${b.d}</b><i>${esc(b.name)}</i></div>`
+        :on?`<button type="button" class="get" data-k="${b.k}">운영진 도장 받기</button>`
+        :`<span class="lock">${joined?'앞 단계를 먼저 마쳐요':'수사 시작 후 열려요'}</span>`;
+      return `<article class="st${done?' done':on?' on':''}"><span class="step">${b.step}</span><h3>${esc(b.name)}</h3><p>${esc(b.m)}</p><div class="slot">${slot}</div></article>`;
+    }).join('');
+    $('digits').innerHTML=B.map(b=>st[b.k]?`<span>${b.d}</span>`:`<span class="empty">?</span>`).join('');
+    const all=n===4;
+    $('answer').disabled=!all||!!S?.solved;$('check').disabled=!all||!!S?.solved;
+    $('codeHint').textContent=S?.solved?'잠금 해제 완료!':all?'모은 숫자를 순서대로 조합해 비밀번호 4자리를 입력하세요.':'도장을 받을 때마다 숫자 단서가 하나씩 나와요. 네 개를 모으면 비밀번호를 입력할 수 있어요.';
+    if(S?.solved)$('answer').value=ANSWER;
+    $('solvedSec').classList.toggle('hide',!S?.solved);
+    if(SURVEY_URL&&/^https:\/\//.test(SURVEY_URL)){$('survey').href=SURVEY_URL;$('survey').classList.remove('hide')}
+    $('rewardBtn').classList.toggle('hide',!!S?.reward);
+    $('rewardDone').classList.toggle('hide',!S?.reward);
+    if(S?.reward)$('rewardDone').textContent=`상품 수령 완료 · ${tm(S.reward)}`;
+  }
+
+  let pending=null;
+  function ask(kind,title,desc){
+    pending=kind;$('pinTitle').textContent=title;$('pinDesc').textContent=desc;
+    $('pin').value='';$('pinErr').textContent='';$('ov').classList.remove('hide');
+    setTimeout(()=>$('pin').focus(),50);
+  }
+  const close=()=>{$('ov').classList.add('hide');pending=null};
+  $('pinNo').addEventListener('click',close);
+  $('ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+  async function confirmPin(){
+    const p=$('pin').value.trim();
+    if(!/^\d{4}$/.test(p)){$('pinErr').textContent='숫자 4자리를 입력해 주세요.';return}
+    const target=pending==='reward'?'end':pending==='reset'?'admin':pending;
+    let ok=false;
+    try{ok=(await hash(p))===H[target]}catch(e){$('pinErr').textContent='이 브라우저에서는 확인할 수 없어요. 사파리나 크롬으로 열어 주세요.';return}
+    if(!ok){$('pinErr').textContent='PIN이 맞지 않아요.';$('pin').value='';return}
+    const now=Date.now();
+    if(pending==='reward'){S.reward=now}
+    else if(pending==='reset'){S=null;mem=null;try{localStorage.removeItem(KEY)}catch(e){}close();render();return}
+    else{S.stamps[pending]=now}
+    save();close();render();
+  }
+  $('pinYes').addEventListener('click',confirmPin);
+  $('pin').addEventListener('keydown',e=>{if(e.key==='Enter')confirmPin()});
+  $('grid').addEventListener('click',e=>{
+    const b=e.target.closest('.get');if(!b)return;
+    const info=B.find(x=>x.k===b.dataset.k);
+    ask(info.k,`${info.name} 도장 찍기`,`${info.step} 운영진이 PIN 4자리를 입력해 주세요.`);
+  });
+  $('rewardBtn').addEventListener('click',()=>ask('reward','상품 수령 확인','브리핑과 사후 설문을 마쳤는지 확인한 뒤, 해결 담당 운영진이 PIN을 입력해 주세요.'));
+  $('resetBtn').addEventListener('click',()=>ask('reset','수첩 초기화','총괄 운영진 PIN을 입력하면 이 휴대폰의 수첩이 지워져요.'));
+
+  $('start').addEventListener('click',()=>{
+    const v=$('nick').value.trim();
+    if(!v){$('nick').focus();$('nick').placeholder='닉네임을 입력해 주세요';return}
+    S={id:'A-'+String(Math.floor(1000+Math.random()*9000)),name:v.slice(0,12),stamps:{},solved:null,reward:null,created:Date.now()};
+    save();render();
+  });
+  $('nick').addEventListener('keydown',e=>{if(e.key==='Enter')$('start').click()});
+  $('check').addEventListener('click',()=>{
+    const v=$('answer').value.trim();
+    if(!/^\d{4}$/.test(v)){$('msg').textContent='숫자 4자리를 입력해 주세요.';return}
+    if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';render();$('solvedSec').scrollIntoView({behavior:'smooth'})}
+    else{$('msg').textContent='잠금이 풀리지 않아요. 숫자를 모은 순서대로 다시 조합해 보세요.';const a=$('answer');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
+  });
+  $('answer').addEventListener('keydown',e=>{if(e.key==='Enter')$('check').click()});
+
+  S=load();render();
+}
+</script>
+</body>
+</html>
