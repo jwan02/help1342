@@ -2,7 +2,7 @@
    ENDPOINT: 구글 시트 Apps Script 웹 앱 주소(https://script.google.com/macros/s/.../exec)를 넣으면 응답이 시트로 저장됩니다. */
 window.CSD = (function () {
   const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwqaCIkA5_PajehpXdi6LPCe-yUVZAaW_jLq-EiTnZUtxGrag83WgzKflmojrxt3VLm/exec';
-  const QKEY = 'csd-survey-queue';
+  const QKEY = 'csd-survey-queue-v2';
   const PROGRAMS = {
     mar: { label: '3월 새학기 부스', name: '3월 개강 프로그램 「타임어택 마약류 OX 퀴즈」', festival: false, sem: 1 },
     may: { label: '5월 축제 부스', name: '5월 축제 부스 「캠퍼스 수사대: 사라진 기억의 암호」', festival: true, notebook: 'csd-may-2027' },
@@ -45,6 +45,7 @@ window.CSD = (function () {
     try { await post(item); return 'sent'; }
     catch (e) { const q = queue(); q.push(item); ls.set(QKEY, JSON.stringify(q)); return 'queued'; }
   }
+  try { Object.keys(localStorage).forEach(k => { if (k === 'csd-survey-queue' || /^csd-done-(prepost|ox|sat)-/.test(k)) localStorage.removeItem(k); }); } catch (e) {}
   flush();
   return { ENDPOINT, PROGRAMS, qs, ls, deviceCode, send };
 })();

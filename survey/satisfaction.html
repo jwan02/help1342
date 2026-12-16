@@ -83,7 +83,7 @@
   const A={}, req=items.filter(i=>i.req).map(i=>i.id);
   const bar=()=>{$('bar').style.width=(req.filter(k=>A[k]!=null).length/req.length*100)+'%'};
   $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const g=b.parentElement,k=g.dataset.q;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));A[k]=b.dataset.v;$('q-'+k).classList.remove('miss');bar()});
-  const doneKey='csd-done-sat-'+prog;
+  const doneKey='csd-done-v2-sat-'+prog;
   const showDone=st=>{$('form').classList.add('hide');$('done').classList.remove('hide');$('queued').classList.toggle('hide',st!=='queued');window.scrollTo(0,0)};
   if(CSD.ls.get(doneKey))showDone(CSD.ls.get(doneKey));
   $('submit').addEventListener('click',async()=>{

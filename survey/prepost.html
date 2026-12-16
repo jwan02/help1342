@@ -87,7 +87,7 @@
     A[k]=b.dataset.v; const q=$('q-'+k); q&&q.classList.remove('miss'); prog_();
   });
 
-  const doneKey='csd-done-prepost-'+prog+'-'+phase;
+  const doneKey='csd-done-v2-prepost-'+prog+'-'+phase;
   function showDone(st){
     $('form').classList.add('hide');$('done').classList.remove('hide');
     $('doneTitle').textContent=(phase==='pre'?'사전':'사후')+' 설문 제출 완료';

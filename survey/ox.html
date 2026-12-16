@@ -74,7 +74,7 @@
   const A={};
   const bar=()=>{$('bar').style.width=(Object.keys(A).length/5*100)+'%'};
   $('qs').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;const g=b.parentElement;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));A[g.dataset.q]=b.dataset.v;$('q-'+g.dataset.q).classList.remove('miss');bar()});
-  const doneKey=`csd-done-ox-${sem}-${phase}`;
+  const doneKey=`csd-done-v2-ox-${sem}-${phase}`;
   function showDone(st,ans){
     $('form').classList.add('hide');$('done').classList.remove('hide');
     $('doneTitle').textContent=phase==='pre'?'사전 퀴즈 제출 완료':'사후 퀴즈 제출 완료';
