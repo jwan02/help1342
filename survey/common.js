@@ -1,7 +1,7 @@
 /* 캠퍼스 도파민 충전소 설문 공통 설정
    ENDPOINT: 구글 시트 Apps Script 웹 앱 주소(https://script.google.com/macros/s/.../exec)를 넣으면 응답이 시트로 저장됩니다. */
 window.CSD = (function () {
-  const ENDPOINT = '';
+  const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwqaCIkA5_PajehpXdi6LPCe-yUVZAaW_jLq-EiTnZUtxGrag83WgzKflmojrxt3VLm/exec';
   const QKEY = 'csd-survey-queue';
   const PROGRAMS = {
     mar: { label: '3월 새학기 부스', name: '3월 개강 프로그램 「타임어택 마약류 OX 퀴즈」', festival: false, sem: 1 },
