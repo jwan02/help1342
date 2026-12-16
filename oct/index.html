@@ -195,8 +195,40 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .after a,.after button{display:flex;justify-content:center;align-items:center;min-height:52px;border-radius:12px;text-decoration:none;font-weight:800;border:2px solid var(--w);background:transparent;color:var(--w)}
 .done-box{border-radius:12px;border:2px solid var(--r);color:var(--r);text-align:center;padding:14px;font-weight:800}
 </style>
+<style>
+.chatWrap{margin:0 auto 18px;max-width:340px}
+.chatLb{text-align:center;font-size:12.5px;color:var(--mute);margin:0 0 10px}
+.cphone{background:#0b0c0e;border:3px solid var(--line);border-radius:40px;padding:12px 10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cphone .island{width:84px;height:24px;background:#000;border-radius:14px;margin:0 auto 10px}
+.chat{background:#b2c7d9;border-radius:26px;overflow:hidden;color:#111}
+.chead{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#a9bfd1;font-size:15px;font-weight:800}
+.chead span{font-size:13px;color:#4c5966;font-weight:600}
+.msgs{padding:10px 10px 14px;display:grid;gap:6px}
+.msgs .row{display:flex;gap:6px;align-items:flex-end}
+.msgs .row.me{justify-content:flex-end}
+.av{width:32px;height:32px;border-radius:12px;background:#7f93a6;color:#fff;font-family:var(--fe);font-size:18px;display:flex;align-items:center;justify-content:center;flex:none;align-self:flex-start}
+.msgs .row.cont .av{visibility:hidden}
+.col{display:flex;flex-direction:column;gap:2px;max-width:76%}
+.msgs .row:not(.me) .col{max-width:66%}
+.nm{font-size:11.5px;color:#3d4954}
+.bub{background:#fff;border-radius:4px 14px 14px 14px;padding:7px 10px;font-size:13.5px;line-height:1.45;font-weight:600}
+.msgs .row.me .bub{background:#ffe14a;border-radius:14px 4px 14px 14px}
+.t{font-size:10.5px;color:#4c5966;white-space:nowrap;margin-bottom:2px;flex:none}
+.chat.anim .row{opacity:0;transform:translateY(8px);animation:up .35s ease-out forwards}
+@keyframes up{to{opacity:1;transform:none}}
+</style>
 <section class="solved hide" id="solvedSec">
   <div class="wrap">
+    <div class="chatWrap">
+      <p class="chatLb">다음 날 아침 · 수사관의 휴대폰</p>
+      <div class="cphone">
+        <div class="island" aria-hidden="true"></div>
+        <div class="chat" id="chat">
+          <div class="chead">← A <span>(동기)</span></div>
+          <div class="msgs" id="msgs"></div>
+        </div>
+      </div>
+    </div>
     <div class="end">
       <span class="found">A 발견</span>
       <small>사건 결말</small>
@@ -312,12 +344,35 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     $('padlock').classList.toggle('open',!!S?.solved);
     if(S?.solved){$('answerNum').textContent=ANSWER;$('callLink').href='tel:'+ANSWER}
     $('solvedSec').classList.toggle('hide',!S?.solved);
+    if(S?.solved)buildChat(false);
     if(SURVEY_URL&&/^https:\/\//.test(SURVEY_URL)){$('survey').href=SURVEY_URL;$('survey').classList.remove('hide')}
     $('rewardBtn').classList.toggle('hide',!!S?.reward);
     $('rewardDone').classList.toggle('hide',!S?.reward);
     if(S?.reward)$('rewardDone').textContent=`상품 수령 완료 · ${tm(S.reward)}`;
   }
 
+  const CHAT=[
+    ['f','야 어제 연락 못 해서 미안 ㅠㅠ'],['f','폰 꺼져서 이제 봤어 걱정했지','오전 9:42'],
+    ['m','진짜 걱정했잖아!! 무사해서 다행이다 ㅠㅠ','오전 9:42'],
+    ['f','그 공짜 파티 DM 있잖아'],['f','거기 간 사람들 경찰 왔대… 소름','오전 9:43'],
+    ['m','헐 거기 안 가길 진짜 잘했다','오전 9:43'],
+    ['f',"선배가 '너만 빼고 다 해' 할 때 너가 같이 나가자고 해서 살았어"],['f','그리고 너가 {N}에 신고한 거 덕분에 그 사람들 잡혔대!!','오전 9:44'],
+    ['m','나도 혼자였으면 무서웠을 듯'],['m','혹시 계속 불안하면 1342에서 익명으로 상담도 받을 수 있대','오전 9:44'],
+    ['f','ㅇㅋ 고마워 진짜 ㅠㅠ'],['f','오늘 축제는 같이 가자 ㅋㅋ 내가 쏜다','오전 9:45']
+  ];
+  let chatBuilt=false;
+  function buildChat(anim){
+    if(chatBuilt)return;chatBuilt=true;
+    $('chat').classList.toggle('anim',!!anim);
+    $('msgs').innerHTML=CHAT.map((c,i)=>{
+      const me=c[0]==='m', cont=i>0&&CHAT[i-1][0]===c[0];
+      const txt=esc(c[1].split('{N}').join(ANSWER));
+      const t=c[2]?`<span class="t">${c[2]}</span>`:'';
+      const d=anim?` style="animation-delay:${(0.6+i*0.45).toFixed(2)}s"`:'';
+      return me?`<div class="row me"${d}>${t}<div class="col"><div class="bub">${txt}</div></div></div>`
+        :`<div class="row${cont?' cont':''}"${d}><div class="av" aria-hidden="true">A</div><div class="col">${cont?'':'<span class="nm">A</span>'}<div class="bub">${txt}</div></div>${t}</div>`;
+    }).join('');
+  }
   let pending=null;
   function ask(kind,title,desc){
     pending=kind;$('pinTitle').textContent=title;$('pinDesc').textContent=desc;
@@ -363,7 +418,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   });
   $('check').addEventListener('click',()=>{
     const v=W.join('');
-    if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';render();setTimeout(()=>$('solvedSec').scrollIntoView({behavior:'smooth'}),500)}
+    if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';buildChat(!matchMedia('(prefers-reduced-motion: reduce)').matches);render();setTimeout(()=>$('solvedSec').scrollIntoView({behavior:'smooth'}),500)}
     else{$('msg').textContent='자물쇠가 열리지 않아요. 모은 단서를 다시 확인해 보세요.';const a=$('wheels');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
   });
 
