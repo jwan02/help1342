@@ -214,8 +214,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .bub{background:#fff;border-radius:4px 14px 14px 14px;padding:7px 10px;font-size:13.5px;line-height:1.45;font-weight:600}
 .msgs .row.me .bub{background:#ffe14a;border-radius:14px 4px 14px 14px}
 .t{font-size:10.5px;color:#4c5966;white-space:nowrap;margin-bottom:2px;flex:none}
-.chat.anim .row{opacity:0;transform:translateY(8px);animation:up .35s ease-out forwards}
-@keyframes up{to{opacity:1;transform:none}}
+.msgs .row.in{animation:up .3s ease-out}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.typing{display:inline-flex;gap:4px;padding:10px 12px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9aa6b2;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-2px)}}
+.replay{display:block;margin:10px auto 0;background:none;border:0;color:#c9cbd1;font:600 13px "Pretendard",sans-serif;text-decoration:underline;padding:8px}
 </style>
 <section class="solved hide" id="solvedSec">
   <div class="wrap">
@@ -228,6 +233,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
           <div class="msgs" id="msgs"></div>
         </div>
       </div>
+      <button type="button" class="replay hide" id="replay">대화 다시 보기</button>
     </div>
     <div class="end">
       <span class="found">A 발견</span>
@@ -344,7 +350,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     $('padlock').classList.toggle('open',!!S?.solved);
     if(S?.solved){$('answerNum').textContent=ANSWER;$('callLink').href='tel:'+ANSWER}
     $('solvedSec').classList.toggle('hide',!S?.solved);
-    if(S?.solved)buildChat(false);
+    if(S?.solved)armChat();
     if(SURVEY_URL&&/^https:\/\//.test(SURVEY_URL)){$('survey').href=SURVEY_URL;$('survey').classList.remove('hide')}
     $('rewardBtn').classList.toggle('hide',!!S?.reward);
     $('rewardDone').classList.toggle('hide',!S?.reward);
@@ -360,19 +366,35 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
     ['m','나도 혼자였으면 무서웠을 듯'],['m','혹시 계속 불안하면 1342에서 익명으로 상담도 받을 수 있대','오전 9:44'],
     ['f','ㅇㅋ 고마워 진짜 ㅠㅠ'],['f','오늘 축제는 같이 가자 ㅋㅋ 내가 쏜다','오전 9:45']
   ];
-  let chatBuilt=false;
-  function buildChat(anim){
-    if(chatBuilt)return;chatBuilt=true;
-    $('chat').classList.toggle('anim',!!anim);
-    $('msgs').innerHTML=CHAT.map((c,i)=>{
-      const me=c[0]==='m', cont=i>0&&CHAT[i-1][0]===c[0];
-      const txt=esc(c[1].split('{N}').join(ANSWER));
-      const t=c[2]?`<span class="t">${c[2]}</span>`:'';
-      const d=anim?` style="animation-delay:${(0.6+i*0.45).toFixed(2)}s"`:'';
-      return me?`<div class="row me"${d}>${t}<div class="col"><div class="bub">${txt}</div></div></div>`
-        :`<div class="row${cont?' cont':''}"${d}><div class="av" aria-hidden="true">A</div><div class="col">${cont?'':'<span class="nm">A</span>'}<div class="bub">${txt}</div></div>${t}</div>`;
-    }).join('');
+  let chatTimer=null, chatState=0, chatIO=null;
+  const rowHTML=(c,i)=>{
+    const me=c[0]==='m', cont=i>0&&CHAT[i-1][0]===c[0];
+    const txt=esc(c[1].split('{N}').join(ANSWER)).replace(/\n/g,'<br>');
+    const t=c[2]?`<span class="t">${c[2]}</span>`:'';
+    return me?`<div class="row me in">${t}<div class="col"><div class="bub">${txt}</div></div></div>`
+      :`<div class="row in${cont?' cont':''}"><div class="av" aria-hidden="true">A</div><div class="col">${cont?'':'<span class="nm">A</span>'}<div class="bub">${txt}</div></div>${t}</div>`;
+  };
+  function playChat(){
+    clearTimeout(chatTimer);chatState=2;$('replay').classList.add('hide');
+    const box=$('msgs');box.innerHTML='';let i=0;
+    const step=()=>{
+      if(i>=CHAT.length){$('replay').classList.remove('hide');return}
+      const c=CHAT[i], cont=i>0&&CHAT[i-1][0]===c[0];
+      if(c[0]==='f'&&!cont){
+        box.insertAdjacentHTML('beforeend',`<div class="row in" id="typing"><div class="av" aria-hidden="true">A</div><div class="col"><span class="nm">A</span><div class="bub typing" aria-label="입력 중"><i></i><i></i><i></i></div></div></div>`);
+        chatTimer=setTimeout(()=>{const t=$('typing');if(t)t.remove();box.insertAdjacentHTML('beforeend',rowHTML(c,i));i++;chatTimer=setTimeout(step,650)},900);
+      }else{box.insertAdjacentHTML('beforeend',rowHTML(c,i));i++;chatTimer=setTimeout(step,c[0]==='m'?750:650)}
+    };
+    chatTimer=setTimeout(step,400);
   }
+  function armChat(){
+    if(chatState)return;chatState=1;
+    if('IntersectionObserver' in window){
+      chatIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){chatIO.disconnect();playChat()}},{threshold:.2});
+      chatIO.observe($('chat'));
+    }else playChat();
+  }
+  $('replay').addEventListener('click',playChat);
   let pending=null;
   function ask(kind,title,desc){
     pending=kind;$('pinTitle').textContent=title;$('pinDesc').textContent=desc;
@@ -418,7 +440,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
   });
   $('check').addEventListener('click',()=>{
     const v=W.join('');
-    if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';buildChat(!matchMedia('(prefers-reduced-motion: reduce)').matches);render();setTimeout(()=>$('solvedSec').scrollIntoView({behavior:'smooth'}),500)}
+    if(v===ANSWER){S.solved=Date.now();save();$('msg').textContent='';render();setTimeout(()=>$('solvedSec').scrollIntoView({behavior:'smooth'}),500)}
     else{$('msg').textContent='자물쇠가 열리지 않아요. 모은 단서를 다시 확인해 보세요.';const a=$('wheels');a.classList.remove('shake');void a.offsetWidth;a.classList.add('shake')}
   });
 
