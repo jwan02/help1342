@@ -145,8 +145,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .drum span.c{font-size:30px;line-height:36px;color:#fff}
 .wheels.off{opacity:.45}
 .hint{font-size:13px;color:#d6d8de;line-height:1.5;margin:14px 0 12px;border-left:3px solid var(--r);padding:2px 0 2px 10px;text-align:left}
-.open{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--r);color:#fff}
-.open:disabled{background:#2c2f37;color:#7d8089}
+.unlock{width:100%;min-height:52px;border:0;border-radius:14px;background:var(--r);color:#fff}
+.unlock:disabled{background:#2c2f37;color:#7d8089}
 .msg{min-height:20px;margin:8px 0 0;font-size:12.5px;color:#ffb3b8;text-align:center}
 .shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -161,7 +161,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
         <div class="clues" id="clues"></div>
         <div class="wheels off" id="wheels"></div>
         <p class="hint" id="hintBox">마약 범죄 신고는 국번 없이 네 자리. 1로 시작해 1로 끝나며, 0은 끝에서 두 번째 자리.</p>
-        <button type="button" class="open" id="check" disabled>자물쇠 열기</button>
+        <button type="button" class="unlock" id="check" disabled>자물쇠 열기</button>
         <p class="msg" id="msg" role="status"></p>
       </div>
     </div>
